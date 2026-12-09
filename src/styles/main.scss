@@ -1,0 +1,33 @@
+@use 'tokens' as *;
+
+:root {
+  @include css-vars;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: $white;
+  color: $black;
+  font-family: $font-mono;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+#app {
+  min-height: 100%;
+}

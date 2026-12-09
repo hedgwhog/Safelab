@@ -1,0 +1,35 @@
+:root {
+  --color-black: #111111;
+  --color-white: #ffffff;
+  --color-pink: #c11c84;
+  --color-rust: #c8553d;
+  --font-mono: ui-monospace, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: #ffffff;
+  color: #111111;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+#app {
+  min-height: 100%;
+}/*# sourceMappingURL=main.css.map */
