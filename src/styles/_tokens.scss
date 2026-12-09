@@ -1,0 +1,25 @@
+// colors
+$black: #111111;
+$white: #ffffff;
+$pink: #c11c84;
+$rust: #c8553d;
+
+// Fonts (placeholder)
+$font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+// Mobile
+$bp-mobile: 768px;
+@mixin mobile {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}
+
+// scss colors -> TypeScript variables
+@mixin css-vars {
+  --color-black: #{$black};
+  --color-white: #{$white};
+  --color-pink: #{$pink};
+  --color-rust: #{$rust};
+  --font-mono: #{$font-mono};
+}
