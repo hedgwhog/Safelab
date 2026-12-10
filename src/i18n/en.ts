@@ -4,6 +4,22 @@ const en = {
     name: 'Safelab',
     madeBy: 'Made by Hedgwhog aka Lucas Bouwmeester',
   },
+  nav: {
+    label: 'Main',
+    welcome: 'Welcome',
+    about: 'About',
+    gallery: 'Gallery',
+    story: 'Story',
+    projects: 'Projects',
+    menu: 'Menu',
+    close: 'Close',
+    github: 'GitHub',
+  },
+  weather: {
+    label: 'Weather',
+    on: 'on',
+    off: 'off',
+  },
 } as const;
 
 export default en;
