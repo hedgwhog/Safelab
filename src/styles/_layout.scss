@@ -1,0 +1,237 @@
+@use 'tokens' as *;
+
+// Variables
+$sidebar-width: 256px;
+$topbar-height: 64px;
+
+#app {
+  display: grid;
+  grid-template-columns: $sidebar-width 1fr;
+  height: 100vh;
+  height: 100dvh;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    grid-template-rows: $topbar-height 1fr;
+  }
+}
+
+// sidebar
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 16px 40px;
+  text-align: center;
+  overflow-y: auto;
+
+  @include mobile {
+    flex-direction: row;
+    padding: 0 16px;
+    overflow: visible;
+  }
+}
+
+.sidebar-top {
+  @include mobile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 12px;
+  }
+}
+
+.sidebar-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: $pink;
+}
+
+.sidebar-credit {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.sidebar-menu {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 56px;
+
+  @include mobile {
+    display: none;
+    position: fixed;
+    inset: $topbar-height 0 0;
+    z-index: 10;
+    margin: 0;
+    padding: 40px 16px;
+    background: $white;
+  }
+}
+
+// nav
+.nav {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+
+  a {
+    font-size: 1.75rem;
+    text-decoration: none;
+
+    &:hover, &[aria-current='page'] {
+      color: $pink;
+    }
+  }
+}
+
+.sidebar-github {
+  display: block;
+  width: 88px;
+  height: 88px;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  &:hover {
+    color: $pink;
+  }
+
+  @include mobile {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+.sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+// weather on/off
+.weather-toggle {
+  font: inherit;
+  font-size: 1rem;
+  color: $black;
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  .weather-state {
+    display: inline-block;
+    min-width: 5ch;
+    color: $rust;
+
+    &::before {
+      content: '[';
+    }
+
+    &::after {
+      content: ']';
+    }
+  }
+
+  &[aria-pressed='true'] .weather-state {
+    color: $pink;
+  }
+
+  &:hover {
+    color: $pink;
+  }
+}
+
+// mobile menu button
+.menu-toggle {
+  display: none;
+  font: inherit;
+  font-size: 1rem;
+  color: $black;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-transform: uppercase;
+
+  &::before {
+    content: '[ ';
+    color: $pink;
+  }
+
+  &::after {
+    content: ' ]';
+    color: $pink;
+  }
+
+  @include mobile {
+    display: block;
+  }
+}
+
+.menu-open {
+  .sidebar-credit {
+    @include mobile {
+      display: block;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 24px;
+      z-index: 11;
+    }
+  }
+
+  .sidebar-menu {
+    @include mobile {
+      display: flex;
+      justify-content: flex-start;
+      gap: 48px;
+    }
+  }
+}
+
+// stage
+.stage {
+  position: relative;
+  background: $black;
+  color: $white;
+  overflow: hidden;
+
+  &.weather-on,
+  &.weather-on * {
+    cursor: none;
+  }
+}
+
+// weather sits behind the page
+.weather {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.stage-content {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+}
+
+.placeholder {
+  padding: 32px;
+  font-size: 2rem;
+  font-weight: 400;
+}

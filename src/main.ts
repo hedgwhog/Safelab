@@ -1,8 +1,10 @@
 import './styles/main.scss';
-import { t } from './i18n';
+import { buildLayout } from './layout';
+import { startRouter } from './router';
 
 const app = document.querySelector<HTMLDivElement>('#app');
 
 if (app) {
-  app.textContent = t().site.name;
+  buildLayout(app);
+  startRouter();
 }
