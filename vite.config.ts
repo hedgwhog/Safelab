@@ -27,4 +27,8 @@ function cleanAppleDouble(): Plugin {
 
 export default defineConfig({
   plugins: [cleanAppleDouble()],
+  // exFAT file checks manually
+  server: {
+    watch: { usePolling: true, interval: 300 },
+  },
 });
