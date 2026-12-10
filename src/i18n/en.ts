@@ -15,6 +15,9 @@ const en = {
     close: 'Close',
     github: 'GitHub',
   },
+  welcome: {
+    title: 'Welcome to Safelab',
+  },
   weather: {
     label: 'Weather',
     on: 'on',

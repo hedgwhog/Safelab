@@ -1,17 +1,20 @@
 import { t } from '../i18n';
+import type { WeatherEngine } from '../weather/engine';
 import { placeholder } from './placeholder';
+import { welcome } from './welcome';
 
 export type PageId = 'welcome' | 'about' | 'gallery' | 'story' | 'projects';
 
 export interface Page {
   id: PageId;
   path: string;
-  render: (stage: HTMLElement) => void;
+  // cleanup
+  render: (stage: HTMLElement, weather: WeatherEngine) => void | (() => void);
 }
 
 // nav order
 export const pages: Page[] = [
-  { id: 'welcome', path: '/', render: placeholder(t().nav.welcome) },
+  { id: 'welcome', path: '/', render: welcome },
   { id: 'about', path: '/about', render: placeholder(t().nav.about) },
   { id: 'gallery', path: '/gallery', render: placeholder(t().nav.gallery) },
   { id: 'story', path: '/story', render: placeholder(t().nav.story) },

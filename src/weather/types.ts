@@ -11,20 +11,29 @@ export interface Colors {
   rust: string;
 }
 
+// place where the drop lands earlier
+export interface Surface {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  onHit?(x: number, y: number): void;
+}
+
 // shared stuff for every weather
 export interface Scene {
   width: number;
   height: number;
   pointer: Pointer | null;
   colors: Colors;
+  surfaces: Surface[];
 }
 
 export interface Weather {
   resize(scene: Scene): void;
   update(dt: number, scene: Scene): void;
   draw(weather: CanvasRenderingContext2D, scene: Scene, fade: number): void;
-  // optional, when someone clicks/taps the stage
-  click?(scene: Scene): void;
+  click?(scene: Scene): void; // optional
 }
 
 export interface WeatherType {

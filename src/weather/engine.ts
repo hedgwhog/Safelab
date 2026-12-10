@@ -1,6 +1,6 @@
 import { Glyphs } from './glyphs';
 import { weatherTypes } from './index';
-import type { Scene, Weather, WeatherType } from './types';
+import type { Scene, Surface, Weather, WeatherType } from './types';
 
 const fadeTime = 1; // seconds
 const fontSize = 16; // px
@@ -40,6 +40,7 @@ export class WeatherEngine {
         pink: color('--color-pink'),
         rust: color('--color-rust'),
       },
+      surfaces: [],
     };
 
     const family = css.getPropertyValue('--font-mono');
@@ -60,6 +61,14 @@ export class WeatherEngine {
 
     if (current) current.fadingOut = true;
     this.layers.push({ type, weather: type.create(this.scene, this.glyphs), fade: 0, fadingOut: false });
+  }
+
+  // can pinpoint to places where the water splashes earlier
+  addSurface(surface: Surface): () => void {
+    this.scene.surfaces.push(surface);
+    return () => {
+      this.scene.surfaces = this.scene.surfaces.filter((s) => s !== surface);
+    };
   }
 
   start() {

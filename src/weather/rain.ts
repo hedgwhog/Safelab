@@ -16,6 +16,7 @@ interface Drop {
   speed: number;
   length: number;
   color: string;
+  depth: number;
 }
 
 interface Splash {
@@ -31,6 +32,7 @@ interface Splash {
 
 interface GroundSplash {
   x: number;
+  y: number;
   time: number;
   color: string;
 }
@@ -76,7 +78,18 @@ class Rain implements Weather {
       speed: rand(220, 420),
       length: Math.ceil(rand(0, 3)),
       color: this.pickColor(scene),
+      depth: Math.random(),
     };
+  }
+
+  // frame the server drops
+  private surfaceHit(scene: Scene, drop: Drop, prevY: number) {
+    for (const surface of scene.surfaces) {
+      if (drop.x < surface.x || drop.x > surface.x + surface.width) continue;
+      const y = surface.y + drop.depth * surface.height;
+      if (prevY <= y && drop.y >= y) return { surface, y };
+    }
+    return null;
   }
 
   private splash(scene: Scene, x: number, y: number, color: string, count: number, push = 0, up = 1) {
@@ -133,12 +146,18 @@ class Rain implements Weather {
       drift.y += drift.speed * driftTimer;
 
       const surface = this.umbrellaSurface(scene, drift.x);
+      const hit = this.surfaceHit(scene, drift, prevY);
       if (surface !== null && prevY <= surface && drift.y >= surface) {
         const away = Math.sign(drift.x - scene.pointer!.x) * 120;
         this.splash(scene, drift.x, surface, drift.color, 2, away, 0.6);
         this.drops[index] = this.spawn(scene);
+      } else if (hit) {
+        this.groundSplashes.push({ x: this.snapX(drift.x), y: this.snapY(hit.y), time: 0, color: drift.color });
+        hit.surface.onHit?.(drift.x, hit.y);
+        this.drops[index] = this.spawn(scene);
       } else if (drift.y > scene.height) {
-        this.groundSplashes.push({ x: this.snapX(drift.x), time: 0, color: drift.color });
+        const y = this.snapY(scene.height - this.glyphs.lineHeight / 2);
+        this.groundSplashes.push({ x: this.snapX(drift.x), y, time: 0, color: drift.color });
         this.drops[index] = this.spawn(scene);
       }
     }
@@ -173,13 +192,12 @@ class Rain implements Weather {
     }
 
     // ground splashes
-    const groundY = this.snapY(scene.height - glyph.lineHeight / 2);
     for (const splash of this.groundSplashes) {
       const index = Math.min(splashFrames.length - 1, Math.floor(splash.time / splashFrameTime));
       const frame = splashFrames[index];
       const alpha = index === splashFrames.length - 1 ? 0.5 : 1;
       frame.forEach((line, row) => {
-        const y = groundY - (frame.length - 1 - row) * glyph.lineHeight;
+        const y = splash.y - (frame.length - 1 - row) * glyph.lineHeight;
         const left = splash.x - ((line.length - 1) / 2) * glyph.charWidth;
         [...line].forEach((c, col) => {
           if (c !== ' ') glyph.draw(weather, c, splash.color, left + col * glyph.charWidth, y, fade * alpha);

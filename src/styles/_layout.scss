@@ -228,6 +228,7 @@ $topbar-height: 64px;
   position: absolute;
   inset: 0;
   overflow: auto;
+  container-type: size;
 }
 
 .placeholder {

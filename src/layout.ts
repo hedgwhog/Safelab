@@ -74,6 +74,8 @@ export function buildLayout(app: HTMLElement): HTMLElement {
     }
   });
 
+  let leavePage: void | (() => void);
+
   onNavigate((page) => {
     app.querySelectorAll<HTMLAnchorElement>('.nav a').forEach((a) => {
       if (a.dataset.page === page.id) a.setAttribute('aria-current', 'page');
@@ -82,7 +84,8 @@ export function buildLayout(app: HTMLElement): HTMLElement {
     document.title =
       page.id === 'welcome' ? text.site.name : `${text.nav[page.id]} · ${text.site.name}`;
     setOpen(false);
-    page.render(stage);
+    leavePage?.();
+    leavePage = page.render(stage, weather);
     weather.next();
   });
 
