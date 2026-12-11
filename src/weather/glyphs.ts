@@ -8,11 +8,11 @@ export class Glyphs {
   private raindrop: number;
   private cache = new Map<string, HTMLCanvasElement>();
 
-  constructor(fontFamily: string, size: number, raindrop: number) {
+  constructor(fontFamily: string, size: number, raindrop: number, bold = false) {
     this.size = size;
     this.raindrop = raindrop;
     this.family = fontFamily;
-    this.font = `${size}px ${fontFamily}`;
+    this.font = `${bold ? 'bold ' : ''}${size}px ${fontFamily}`;
     const weather = document.createElement('canvas').getContext('2d')!;
     weather.font = this.font;
     this.charWidth = weather.measureText('M').width;
@@ -20,8 +20,8 @@ export class Glyphs {
   }
 
   // same font, other size
-  resized(size: number): Glyphs {
-    return new Glyphs(this.family, size, this.raindrop);
+  resized(size: number, bold = false): Glyphs {
+    return new Glyphs(this.family, size, this.raindrop, bold);
   }
 
   private get(char: string, color: string): HTMLCanvasElement {

@@ -11,9 +11,15 @@ const en = {
     gallery: 'Gallery',
     story: 'Story',
     projects: 'Projects',
-    menu: 'Menu',
-    close: 'Close',
+    credits: 'Credits',
+    open: 'Open menu',
+    close: 'Close menu',
     github: 'GitHub',
+  },
+  welcome: {
+    title: 'Welcome to Safelab',
+    big: 'Welcome',
+    small: 'to',
   },
   weather: {
     label: 'Weather',
