@@ -3,6 +3,15 @@
 @use 'layout';
 @use 'glitch';
 @use 'welcome';
+@use 'about';
+
+// font family
+@font-face {
+  font-family: 'Space Mono';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/space-mono.woff2') format('woff2');
+}
 
 :root {
   @include css-vars;
@@ -52,4 +61,31 @@ a {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+// scrollbar style
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, $pink, $white);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, $white, $pink);
+}
+
+// firefox gradient
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: $pink transparent;
+    scrollbar-width: thin;
+  }
 }

@@ -1,5 +1,6 @@
 import { t } from '../i18n';
 import type { WeatherEngine } from '../weather/engine';
+import { about } from './about';
 import { placeholder } from './placeholder';
 import { welcome } from './welcome';
 
@@ -15,7 +16,7 @@ export interface Page {
 // nav order
 export const pages: Page[] = [
   { id: 'welcome', path: '/', render: welcome },
-  { id: 'about', path: '/about', render: placeholder(t().nav.about) },
+  { id: 'about', path: '/about', render: about },
   { id: 'gallery', path: '/gallery', render: placeholder(t().nav.gallery) },
   { id: 'story', path: '/story', render: placeholder(t().nav.story) },
   { id: 'projects', path: '/projects', render: placeholder(t().nav.projects) },
