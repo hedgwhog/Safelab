@@ -1,0 +1,23 @@
+@use 'tokens' as *;
+$mini-size: 9px;
+
+.ascii {
+  display: inline-block;
+}
+
+.ascii-art {
+  display: block;
+  white-space: pre;
+  line-height: 1.1;
+  text-align: left;
+}
+
+.ascii-pieces {
+  display: flex;
+  align-items: flex-end;
+  gap: 1ch;
+}
+
+@mixin fit-width($max) {
+  font-size: min(calc(100cqw / (var(--columns) * var(--character-width))), $max);
+}
