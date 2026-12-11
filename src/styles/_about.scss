@@ -1,0 +1,122 @@
+@use 'sass:color';
+@use 'sass:list';
+@use 'tokens' as *;
+
+.about {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.about-band {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1;
+  white-space: pre;
+  pointer-events: none;
+  background: linear-gradient(to bottom, $pink, $white);
+  background-clip: text;
+  color: transparent;
+
+  @include mobile {
+    background-image: linear-gradient(to right, $pink, $white);
+  }
+}
+
+.about-box {
+  position: absolute;
+  overflow: auto;
+  container-type: size;
+}
+
+// scrollbar on the left
+.about-me {
+  overflow-x: hidden;
+  direction: rtl;
+
+  > * {
+    direction: ltr;
+  }
+}
+
+// cover card
+.about-card {
+  position: relative;
+  float: left;
+  width: min(55%, 440px);
+  aspect-ratio: 1;
+  margin: 0 24px 16px 0;
+  overflow: hidden;
+  background: $black;
+  container-type: inline-size;
+
+  @include mobile {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    margin-right: 0;
+  }
+}
+
+// photo in ascii
+.about-cover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  margin: 0;
+  line-height: 1;
+  white-space: pre;
+}
+
+.cover-row {
+  display: block;
+}
+
+$depth-layers: 5;
+$depth: ();
+@for $layer from 1 through $depth-layers {
+  $depth: list.append($depth, #{$layer * 0.07}em #{$layer * 0.07}em 0 color.mix($rust, $pink, calc(($layer - 1) / ($depth-layers - 1)) * 100%), comma);
+}
+
+
+// title
+.about-title {
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  z-index: 1;
+  margin: 0;
+  color: $white;
+  text-shadow: $depth;
+
+  .ascii {
+    font-size: min(calc(85cqw / (var(--columns) * var(--character-width))), 30px);
+  }
+}
+
+// text
+.about-text {
+  margin: 0;
+  font-family: 'Space Mono', $font-mono;
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-line;
+  color: $white;
+}
+
+// game comes later
+.about-game {
+  display: grid;
+  place-items: center;
+}
+
+.about-soon {
+  color: $rust;
+
+  .ascii {
+    font-size: min(calc(80cqw / (var(--columns) * var(--character-width))), 18px);
+  }
+}
