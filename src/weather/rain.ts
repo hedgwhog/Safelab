@@ -179,7 +179,7 @@ class Rain implements Weather {
   private snapX = (x: number) => Math.round(x / this.glyphs.charWidth) * this.glyphs.charWidth;
   private snapY = (y: number) => Math.round(y / this.glyphs.lineHeight) * this.glyphs.lineHeight;
 
-  draw(weather: CanvasRenderingContext2D, scene: Scene, fade: number) {
+  draw(weather: CanvasRenderingContext2D, _scene: Scene, fade: number) {
     const glyph = this.glyphs;
     const char = Math.abs(this.wind) < 0.04 ? '|' : this.wind > 0 ? '\\' : '/';
 
@@ -211,7 +211,10 @@ class Rain implements Weather {
       glyph.draw(weather, splash.char, splash.color, this.snapX(splash.x), this.snapY(splash.y), fade * alpha);
     }
 
-    // Umbrella = cursor
+  }
+
+  // Umbrella = cursor
+  drawCursor(weather: CanvasRenderingContext2D, scene: Scene, fade: number) {
     const cursor = scene.pointer;
     if (cursor) {
       const cursorPointer = this.umbrellaGlyphs;

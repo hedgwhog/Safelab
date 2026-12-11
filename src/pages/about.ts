@@ -1,5 +1,6 @@
 import { asciiText, escapeHtml } from '../ascii';
-import { imageToAscii, loadImage, type AsciiImage } from '../ascii-image';
+import { coverFontSize, coverHtml, placeholderCover } from '../ascii-cover';
+import { imageToAscii, loadImage } from '../ascii-image';
 import { arc, glitchBand, type BandShape } from '../glitch/band';
 import { setStripJoint } from '../glitch/joint';
 import { t } from '../i18n';
@@ -19,7 +20,7 @@ interface Box {
 interface Layout {
   shape: BandShape;
   about: Box;
-  game: Box;
+  game: Box | null; // no game on phones
 }
 
 // glitch band
@@ -36,7 +37,7 @@ function layoutFor(width: number, height: number): Layout {
         points: [[splitX, -40], [splitX, height - radius], ...arc(splitX + radius, height - radius, radius, Math.PI, Math.PI / 2), [width + 40, height]],
       },
       about: { left: thickness + roughEdge + padding / 2, top: padding / 2, right: width - padding / 2, bottom: height - thickness / 2 - roughEdge - padding / 2 },
-      game: { left: padding / 2, top: height + thickness / 2 + roughEdge + padding / 2, right: width - padding / 2, bottom: height - padding / 2 },
+      game: null,
     };
   }
 
@@ -57,38 +58,6 @@ function layoutFor(width: number, height: number): Layout {
 // photo -> ASCII
 const coverUrl = '/about.jpg';
 const coverColumns = 140;
-
-function placeholderCover(): AsciiImage {
-  const columns = 40;
-  const rows = 30;
-  const label = '[your photo]';
-  const lines = Array.from({ length: rows }, (_, row) => {
-    if (row === 0 || row === rows - 1) return '+' + '-'.repeat(columns - 2) + '+';
-    if (row === Math.floor(rows / 2)) {
-      const left = Math.floor((columns - 2 - label.length) / 2);
-      return '|' + ' '.repeat(left) + label + ' '.repeat(columns - 2 - left - label.length) + '|';
-    }
-    return '|' + ' '.repeat(columns - 2) + '|';
-  });
-  return { lines, colors: [] };
-}
-
-function coverHtml({ lines, colors }: AsciiImage) {
-  return lines
-    .map((line, row) => {
-      let html = '';
-      let start = 0;
-      for (let column = 1; column <= line.length; column++) {
-        if (column < line.length && colors[row]?.[column] === colors[row]?.[start]) continue;
-        const part = escapeHtml(line.slice(start, column));
-        const color = colors[row]?.[start];
-        html += color ? `<span style="color: ${color}">${part}</span>` : part;
-        start = column;
-      }
-      return `<span class="cover-row">${html}</span>`;
-    })
-    .join('');
-}
 
 export function about(stage: HTMLElement, weather: WeatherEngine) {
   const text = t();
@@ -116,16 +85,12 @@ export function about(stage: HTMLElement, weather: WeatherEngine) {
   const card = section.querySelector<HTMLElement>('.about-card')!;
   const cover = section.querySelector<HTMLElement>('.about-cover')!;
   const aboutText = section.querySelector<HTMLElement>('.about-text')!;
-  let coverImage = placeholderCover();
+  let coverImage = placeholderCover('[your photo]');
 
   // Photo is background of the card
   const sizeCover = () => {
-    const characterWidth = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--character-width'));
-    const { lines } = coverImage;
-    const columns = Math.max(...lines.map((line) => line.length));
     const { width, height } = card.getBoundingClientRect();
-    const fontSize = Math.max(height / lines.length, width / (columns * characterWidth));
-    cover.style.fontSize = `${fontSize}px`;
+    cover.style.fontSize = `${coverFontSize(coverImage, width, height)}px`;
   };
   const drawCover = () => {
     cover.innerHTML = coverHtml(coverImage);
@@ -167,6 +132,8 @@ export function about(stage: HTMLElement, weather: WeatherEngine) {
     const layout = layoutFor(width, height);
     for (const name of ['about', 'game'] as const) {
       const box = layout[name];
+      boxes[name].hidden = !box;
+      if (!box) continue;
       Object.assign(boxes[name].style, {
         left: `${box.left}px`,
         top: `${box.top}px`,

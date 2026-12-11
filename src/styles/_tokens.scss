@@ -1,3 +1,6 @@
+@use 'sass:color';
+@use 'sass:list';
+
 // colors
 $black: #111111;
 $white: #ffffff;
@@ -22,4 +25,10 @@ $bp-mobile: 768px;
   --color-pink: #{$pink};
   --color-rust: #{$rust};
   --font-mono: #{$font-mono};
+}
+
+// 3D text
+$depth-text: ();
+@for $layer from 1 through 5 {
+  $depth-text: list.append($depth-text, #{$layer * 0.07}em #{$layer * 0.07}em 0 color.mix($rust, $pink, calc(($layer - 1) / 4) * 100%), comma);
 }
