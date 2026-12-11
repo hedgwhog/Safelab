@@ -16,6 +16,8 @@ export class WeatherEngine {
   private stage: HTMLElement;
   private canvas: HTMLCanvasElement;
   private weather: CanvasRenderingContext2D;
+  private cursorCanvas: HTMLCanvasElement;
+  private cursor: CanvasRenderingContext2D;
   private glyphs: Glyphs;
   private raindrop = Math.min(window.devicePixelRatio || 1, 2);
   private scene: Scene;
@@ -24,10 +26,13 @@ export class WeatherEngine {
   private last = 0;
   private running = false;
 
-  constructor(stage: HTMLElement, canvas: HTMLCanvasElement) {
+  // canvas = rain behind the page, cursorCanvas = umbrella on top of it
+  constructor(stage: HTMLElement, canvas: HTMLCanvasElement, cursorCanvas: HTMLCanvasElement) {
     this.stage = stage;
     this.canvas = canvas;
     this.weather = canvas.getContext('2d')!;
+    this.cursorCanvas = cursorCanvas;
+    this.cursor = cursorCanvas.getContext('2d')!;
 
     const css = getComputedStyle(document.documentElement);
     const color = (name: string) => css.getPropertyValue(name).trim();
@@ -83,22 +88,26 @@ export class WeatherEngine {
     cancelAnimationFrame(this.frame);
     this.layers = [];
     this.weather.clearRect(0, 0, this.scene.width, this.scene.height);
+    this.cursor.clearRect(0, 0, this.scene.width, this.scene.height);
   }
 
   private loop = (now: number) => {
     const dt = Math.min((now - this.last) / 1000, 0.05);
     this.last = now;
 
-    const { weather, scene } = this;
+    const { weather, cursor, scene } = this;
     weather.clearRect(0, 0, scene.width, scene.height);
+    cursor.clearRect(0, 0, scene.width, scene.height);
 
     for (const layer of this.layers) {
       const step = dt / fadeTime;
       layer.fade = Math.max(0, Math.min(1, layer.fade + (layer.fadingOut ? -step : step)));
       layer.weather.update(dt, scene);
       layer.weather.draw(weather, scene, layer.fade);
+      layer.weather.drawCursor?.(cursor, scene, layer.fade);
     }
     weather.globalAlpha = 1;
+    cursor.globalAlpha = 1;
     this.layers = this.layers.filter((l) => !(l.fadingOut && l.fade === 0));
 
     this.frame = requestAnimationFrame(this.loop);
@@ -111,6 +120,9 @@ export class WeatherEngine {
     this.canvas.width = Math.round(width * this.raindrop);
     this.canvas.height = Math.round(height * this.raindrop);
     this.weather.setTransform(this.raindrop, 0, 0, this.raindrop, 0, 0);
+    this.cursorCanvas.width = this.canvas.width;
+    this.cursorCanvas.height = this.canvas.height;
+    this.cursor.setTransform(this.raindrop, 0, 0, this.raindrop, 0, 0);
     for (const layer of this.layers) layer.weather.resize(this.scene);
   }
 

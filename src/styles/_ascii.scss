@@ -21,3 +21,8 @@ $mini-size: 9px;
 @mixin fit-width($max) {
   font-size: min(calc(100cqw / (var(--columns) * var(--character-width))), $max);
 }
+
+// rows of ascii photos
+.cover-row {
+  display: block;
+}
