@@ -4,7 +4,6 @@ const duration = 650; // ms
 const sliceCount = 28;
 
 interface GlitchOptions {
-  // limit the slices to a band (0-1 of the screen height), used on mobile
   band?: [number, number];
 }
 

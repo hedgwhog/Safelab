@@ -1,4 +1,4 @@
-// no letters or numbers, same idea as the weather
+// no letters or numbers
 const symbols = '/\\|_!?()[]<>{}-=+*#%&$@;:.,^~';
 
 export const randomSymbol = () => symbols[Math.floor(Math.random() * symbols.length)];
