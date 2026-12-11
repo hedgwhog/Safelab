@@ -33,6 +33,7 @@ export interface Weather {
   resize(scene: Scene): void;
   update(dt: number, scene: Scene): void;
   draw(weather: CanvasRenderingContext2D, scene: Scene, fade: number): void;
+  drawCursor?(cursor: CanvasRenderingContext2D, scene: Scene, fade: number): void; // drawn above the page
   click?(scene: Scene): void; // optional
 }
 

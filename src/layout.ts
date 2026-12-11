@@ -61,6 +61,7 @@ export function buildLayout(app: HTMLElement): HTMLElement {
     <main class="stage">
       <canvas class="weather" aria-hidden="true"></canvas>
       <div class="stage-content" id="stage"></div>
+      <canvas class="weather-cursor" aria-hidden="true"></canvas>
     </main>
     <aside class="sidebar" id="sidebar" inert>
       <canvas class="sidebar-backdrop" aria-hidden="true"></canvas>
@@ -82,7 +83,11 @@ export function buildLayout(app: HTMLElement): HTMLElement {
   const strip = app.querySelector<HTMLButtonElement>('.glitch-strip')!;
 
   // weather
-  const weather = new WeatherEngine(stageBox, app.querySelector<HTMLCanvasElement>('.weather')!);
+  const weather = new WeatherEngine(
+    stageBox,
+    app.querySelector<HTMLCanvasElement>('.weather')!,
+    app.querySelector<HTMLCanvasElement>('.weather-cursor')!,
+  );
   const weatherToggle = app.querySelector<HTMLButtonElement>('.weather-toggle')!;
   const setWeather = (on: boolean) => {
     weatherToggle.setAttribute('aria-pressed', String(on));
