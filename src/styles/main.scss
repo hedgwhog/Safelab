@@ -1,5 +1,8 @@
 @use 'tokens' as *;
+@use 'ascii';
 @use 'layout';
+@use 'glitch';
+@use 'welcome';
 
 :root {
   @include css-vars;
@@ -21,6 +24,15 @@ body {
   color: $black;
   font-family: $font-mono;
   -webkit-font-smoothing: antialiased;
+  // No selecting text
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+// typing does work, for if that would be needed
+input, textarea {
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 a {
@@ -30,4 +42,14 @@ a {
 :focus-visible {
   outline: 2px solid $pink;
   outline-offset: 4px;
+}
+
+// for screenreaders
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
