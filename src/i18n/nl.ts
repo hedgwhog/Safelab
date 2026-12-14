@@ -35,6 +35,7 @@ Korte introductie: ik kom uit Nederland en ben opgegroeid in de buurt van Rotter
 - Roleplayen in videogames met vrienden
 - Koken/Bakken (ook al ben ik er niet de beste in)
 - Activiteiten doen met vrienden (Karaoke bijvoorbeeld)
+- Sporten, vooral teamsporten.
 - Dagje uitgaan met mijn familie
 - Persoonlijke projecten ontwikkelen. Zoals deze :)
 - Talen leren. Ik ken nu deze talen (Nederlands, Engels en NGT), en ik ga binnenkort met de volgende beginnen. (Oekraïens)`,
@@ -59,6 +60,8 @@ Korte introductie: ik kom uit Nederland en ben opgegroeid in de buurt van Rotter
     introRules: 'leg de regels uit',
     introSkip: 'intro overslaan',
     introStart: 'we gaan!',
+    previousCategory: 'vorige categorie',
+    nextCategory: 'volgende categorie',
   },
   settings: {
     label: 'Instellingen',
@@ -81,13 +84,13 @@ Korte introductie: ik kom uit Nederland en ben opgegroeid in de buurt van Rotter
     en: 'English',
     nl: 'Nederlands',
   },
-  // first visit popup (placeholder text, rewrite later)
+  // first visit popup
   firstVisit: {
     title: 'Voordat je begint',
     warning:
       'Let op: deze site gebruikt glitch-effecten, flitsende hovers en bewegend weer. Ben je gevoelig voor flitsend licht of heb je epilepsie, laat fotogevoeligheid dan aan staan. Je kunt dit later aanpassen bij de instellingen in het menu.',
     language: 'Taal',
-    photosensitive: 'Fotogevoeligheidsmodus. Ik raad aan om het [UIT] te zetten, indien mogelijk!',
+    photosensitive: 'Fotogevoeligheidsmodus. Als het kan, raad ik aan om hem [UIT] te zetten!',
     photosensitiveInfo: 'Zet het weer, glitch-effecten en flitsende hovers uit.',
     save: 'opslaan',
   },

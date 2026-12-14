@@ -9,7 +9,7 @@ const typeSpeed = 45; // ms per letter
 
 // gameshow cursor
 const buzzerSize = 13; // px
-const clickable = '.story-square:not(.is-error), .story-answer:not(:disabled), .story-choice, .story-next, .story-tab';
+const clickable = '.story-square:not(.is-error), .story-answer:not(:disabled), .story-choice, .story-next, .story-arrow';
 
 interface Progress {
   score: number;
@@ -87,10 +87,11 @@ export function storyPage(stage: HTMLElement, weather: WeatherEngine) {
     <section class="story">
       <div class="story-play">
         <div class="story-screen">
-          <div class="story-tabs" role="tablist">
-            ${categories
-              .map((category, index) => `<button class="story-tab" type="button" role="tab" data-tab="${index}">${escapeHtml(category.name)}</button>`)
-              .join('')}
+          <div class="story-picker">
+            <button class="story-arrow" type="button" data-step="-1" aria-label="${escapeHtml(text.story.previousCategory)}">&lt;</button>
+            <p class="story-picker-name" aria-live="polite"></p>
+            <button class="story-arrow" type="button" data-step="1" aria-label="${escapeHtml(text.story.nextCategory)}">&gt;</button>
+            <div class="story-dots" aria-hidden="true">${categories.map(() => '<span></span>').join('')}</div>
           </div>
           <div class="story-board" style="--categories: ${categories.length}; --rows: ${rows}"></div>
           <div class="story-clue" hidden></div>
@@ -126,7 +127,8 @@ export function storyPage(stage: HTMLElement, weather: WeatherEngine) {
   const cluePanel = stage.querySelector<HTMLElement>('.story-clue')!;
   const hostBox = stage.querySelector<HTMLElement>('.story-host')!;
   const score = stage.querySelector<HTMLElement>('.story-score')!;
-  const tabs = [...stage.querySelectorAll<HTMLButtonElement>('.story-tab')];
+  const pickerName = stage.querySelector<HTMLElement>('.story-picker-name')!;
+  const dots = [...stage.querySelectorAll<HTMLElement>('.story-dots span')];
   const presenter = stage.querySelector<HTMLButtonElement>('.story-presenter')!;
   const panel = stage.querySelector<HTMLElement>('.story-panel')!;
   const bubbleSpoken = stage.querySelector<HTMLElement>('.story-bubble .visually-hidden')!;
@@ -186,10 +188,8 @@ export function storyPage(stage: HTMLElement, weather: WeatherEngine) {
   };
 
   const renderTabs = () => {
-    tabs.forEach((button, index) => {
-      button.setAttribute('aria-selected', String(index === tab));
-      button.classList.toggle('is-active', index === tab);
-    });
+    pickerName.textContent = categories[tab].name;
+    dots.forEach((dot, index) => dot.classList.toggle('is-active', index === tab));
     board.querySelectorAll<HTMLElement>('[data-category]').forEach((cell) => cell.classList.toggle('is-other-tab', Number(cell.dataset.category) !== tab));
   };
 
@@ -311,9 +311,10 @@ export function storyPage(stage: HTMLElement, weather: WeatherEngine) {
     if (square) showClue(Number(square.dataset.category), Number(square.dataset.clue));
   });
 
-  tabs.forEach((button, index) =>
+  // arrows go round
+  stage.querySelectorAll<HTMLButtonElement>('.story-arrow').forEach((button) =>
     button.addEventListener('click', () => {
-      tab = index;
+      tab = (tab + Number(button.dataset.step) + categories.length) % categories.length;
       renderTabs();
     }),
   );

@@ -416,30 +416,55 @@ $stacked: 1100px;
 }
 
 // phones
-.story-tabs {
+.story-picker {
   display: none;
-  gap: 4px;
-  overflow-x: auto;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 6px 8px;
   margin-bottom: 6px;
 
   @include mobile {
-    display: flex;
+    display: grid;
   }
 }
 
-.story-tab {
-  flex-shrink: 0;
-  padding: 8px 10px;
-  font-size: 12px;
+.story-picker-name {
+  font-size: 13px;
   font-weight: 700;
+  text-align: center;
   text-transform: uppercase;
-  color: rgba($white, 0.6);
+  color: $white;
+}
+
+.story-arrow {
+  @include brackets;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: $white;
   background: rgba($white, 0.06);
   border: 0;
 
-  &.is-active {
-    color: $white;
+  &:hover,
+  &:focus-visible {
     background: $header-pink;
+  }
+}
+
+.story-dots {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: center;
+  gap: 6px;
+
+  span {
+    width: 6px;
+    height: 6px;
+    background: rgba($white, 0.25);
+
+    &.is-active {
+      background: $pink;
+    }
   }
 }
 
