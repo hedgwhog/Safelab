@@ -71,7 +71,7 @@ export function gallery(stage: HTMLElement, weather: WeatherEngine) {
           <figure class="gallery-tile${index === 0 ? ' gallery-first' : ''}">
             <pre class="gallery-ascii" aria-hidden="true"></pre>
             ${photo ? `<img class="gallery-photo" alt="${escapeHtml(photo.caption)}" decoding="async">` : ''}
-            ${photo?.caption ? `<figcaption class="gallery-caption">${escapeHtml(photo.caption)}</figcaption>` : ''}
+            ${photo?.caption ? `<figcaption class="gallery-caption" data-above-weather>${escapeHtml(photo.caption)}</figcaption>` : ''}
             ${index === 0 ? `<h1 class="gallery-title">${asciiText(text.nav.gallery, 'Ogre')}</h1>` : ''}
           </figure>`,
           )

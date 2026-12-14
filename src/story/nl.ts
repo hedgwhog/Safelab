@@ -1,28 +1,100 @@
 import type { Category, Story } from '.';
 
-// Dutch story, keep the same order and points as en.ts (the saved progress uses them)
+// Dutch text
 const categories: Category[] = [
   {
     name: 'Portfolio',
     clues: {
+      100: {
+        clue: 'Naar welk land ben ik verhuisd voor mijn eerste stage in het buitenland?',
+        answers: ['Zweden', 'Denemarken', 'IJsland', 'Ierland'],
+      },
       200: {
-        clue: 'Met welk diploma ben ik van de middelbare school gekomen?',
-        answers: ['MAVO', 'VMBO', 'HAVO', 'VWO'],
+        clue: 'Bij welke Nederlandse supermarkt heb ik meer dan 3 jaar gewerkt, eerst als vakkenvuller en later als shiftleider?',
+        answers: ['Albert Heijn', 'Jumbo', 'Dirk', 'Plus'],
+      },
+      300: {
+        clue: 'Welke extra cursus heb ik in mijn vrije tijd gevolgd?',
+        answers: ['NGT', 'Duits', 'Engels', 'Zweeds'],
+      },
+      400: {
+        clue: 'Wat is de volledige naam van de opleiding die ik nu volg op het GLR?',
+        answers: ['Creative Software Developer', 'Fullstack Software Developer', 'Native Software Developer', 'Software Developer'],
       },
     },
   },
   {
     name: 'Weetjes',
     clues: {
+      100: {
+        clue: 'Naar welk land zou ik graag op hike vakantie gaan?',
+        answers: ['IJsland', 'Japan', 'Chili', 'Zwitserland'],
+      },
+      200: {
+        clue: 'Welke kleur heb ik mijn haar NIET geverfd?',
+        answers: ['Roze/Magenta', 'Wit/Blond', 'Rood/Karmijn', 'Zwart/Bruin'],
+      },
       300: {
+        clue: 'Als wat was ik verkleed op mijn bijbaan tijdens kerst?',
+        answers: ['De Kerstman', 'Rudolph', 'Een pak met kerstprint', 'Een kerstpyjama'],
+      },
+      400: {
         clue: 'Hoe vaak heb ik een bot gebroken?',
         answers: ['3', '0', '1', '2'],
       },
+      500: {
+        clue: 'Naar welke stad heb ik last minute een vliegticket gekocht om mijn beste vriend uit Servië te ontmoeten?',
+        answers: ['Barcelona', 'Napels', 'Warschau', 'Caïro'],
+      },
     },
   },
-  { name: "Hobby's", clues: {} },
-  { name: 'ACG', clues: {} },
-  { name: 'ERROR', clues: {} },
+  {
+    name: "Hobby's",
+    clues: {
+      100: {
+        clue: 'Wat is mijn favoriete zoete lekkernij?',
+        answers: ['Bananenbrood', 'Toast met beleg', 'Macarons', 'Bounty'],
+      },
+      200: {
+        clue: 'Wat is mijn favoriete gerecht?',
+        answers: ['Visstoofpot', 'Dumplings', 'Dumplings', 'Roerbakgerecht'],
+      },
+      300: {
+        clue: 'Wat was de originele naam van de visgame die ik aan het maken ben, voordat ik die moest veranderen vanwege auteursrecht?',
+        answers: ['A totally normal fishing rpg (trust)', 'Just a Bit of Undercurrent of Noy', 'Fishing RPG', 'Undercurrent'],
+      },
+      400: {
+        clue: 'Welke sport heb ik meer dan 5 jaar gespeeld?',
+        answers: ['Volleybal', 'Hockey', 'Tennis', 'Basketbal'],
+      },
+    },
+  },
+  {
+    name: 'ACG',
+    clues: {
+      100: {
+        clue: 'Wat is mijn favoriete anime?',
+        answers: ['Rascal Does Not Dream of... (serie)', 'Konosuba', 'Gurren Lagann', 'Haikyuu'],
+      },
+      200: {
+        clue: 'Wat is mijn favoriete videogame?',
+        answers: ['Dredge', 'Kingdoms & Castles', 'Rocket League', 'Stray'],
+      },
+      300: {
+        clue: 'Wat is mijn favoriete romance manga?',
+        answers: ['The Fragrant Flower Blooms with Dignity', '3 Days of Happiness', 'She Is Likely Aiming for My Older Brother', 'Haimiya Is Scary Cute'],
+      },
+      400: {
+        clue: 'Wat is mijn favoriete Pokémon uit generatie 6?',
+        answers: ['Heliolisk', 'Goodra', 'Umbreon', 'Sylveon'],
+      },
+      500: {
+        clue: 'Van wie was het eerste Minecraft civilization event waar ik aan meedeed?',
+        answers: ['JacobCookMan', 'Ish', 'MARCUSK', 'Project: Iris'],
+      },
+    },
+  },
+  // { name: 'ERROR', clues: {} },
 ];
 
 const host: Story['host'] = {

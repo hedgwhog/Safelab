@@ -61,15 +61,6 @@ $slide: $slide-time cubic-bezier(0.65, 0, 0.35, 1);
   container-type: size;
 }
 
-.placeholder {
-  padding: 32px;
-  font-weight: 400;
-
-  .ascii {
-    font-size: min(calc((100cqw - 64px) / (var(--columns) * var(--character-width))), 22px);
-  }
-}
-
 // glitch strip
 .glitch-strip {
   position: absolute;

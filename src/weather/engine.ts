@@ -167,9 +167,10 @@ export class WeatherEngine {
       layer.weather.update(dt, scene);
       layer.weather.draw(weather, scene, layer.fade);
       layer.weather.drawAbove?.(cursor, scene, layer.fade);
-      if (!override) layer.weather.drawCursor?.(cursor, scene, layer.fade);
       fade = Math.max(fade, layer.fade);
     }
+    this.clearAboveWeather();
+    if (!override) for (const layer of this.layers) layer.weather.drawCursor?.(cursor, scene, layer.fade);
     if (override && pointer) override.draw(cursor, pointer, this.cursorGlyphs, scene.colors, fade);
     weather.globalAlpha = 1;
     cursor.globalAlpha = 1;
@@ -177,6 +178,18 @@ export class WeatherEngine {
 
     this.frame = requestAnimationFrame(this.loop);
   };
+
+  private clearAboveWeather() {
+    const elements = this.stage.querySelectorAll<HTMLElement>('[data-above-weather]');
+    if (!elements.length) return;
+    const stageBox = this.stage.getBoundingClientRect();
+    this.cursor.globalAlpha = 1;
+    for (const element of elements) {
+      const box = element.getBoundingClientRect();
+      if (!box.width || !box.height) continue;
+      this.cursor.clearRect(box.left - stageBox.left, box.top - stageBox.top, box.width, box.height);
+    }
+  }
 
   private resize() {
     const { width, height } = this.stage.getBoundingClientRect();
@@ -203,7 +216,7 @@ export class WeatherEngine {
     });
     this.stage.addEventListener('pointerdown', (e) => {
       set(e);
-      // page cursor (buzzer) gets the click
+      // page cursor gets the click
       const pointer = this.scene.pointer;
       if (pointer && this.cursorOverride?.contains(pointer)) return;
       for (const layer of this.layers) if (!layer.fadingOut) layer.weather.click?.(this.scene);
