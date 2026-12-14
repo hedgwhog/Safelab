@@ -114,7 +114,7 @@ export function buildLayout(app: HTMLElement): HTMLElement {
   // glitch animation when switching content
   let isOpen = false;
   let busy = false;
-  const slideTime = 450; // ms, same as the css transition
+  const slideTime = 450; // ms, as css transition
   const isMobile = () => matchMedia('(max-width: 768px)').matches;
   const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
