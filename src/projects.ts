@@ -189,4 +189,322 @@ g   a     a   g     p p  p p p p  ppp p pppppp p ppp p p p ppp p p  p ppp p m b 
       color: '#ffffff',
     },
   },
+    {
+    name: 'Gachiakuta',
+    description:
+      "A frontend recreation of a fan-made Gachiakuta fighting game design. The project focuses on recreating the concept's visual style and feel.",
+    url: 'https://gachiakuta.hedgwhog.com/',
+    github: 'https://github.com/hedgwhog/Gachiakuta',
+    title: {
+      art: String.raw`
+                                                                                            %%%%%%+%%%%%+%%%%%
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . %%%+ ::::  %%%%%
+ . ________. . _____ ._________. .___.___..___ . _____ . ____. __.____ ___________________ . .%% ::  :::: :%%%
+. /::_____/ . /::_::\ \_:::___:\./:::|:::\|:::| /::_::\ |::::|/:_|::::|:::\__::::___/::_::\ .   :    ::::   +%
+ /:::\::___. /::/_\::\/::::\::\//::::~::::\:::|/::/_\::\|::::::<:|::::|:::/.|::::|:/::/_\::\ . :   +::+:::+:%%
+.\::::\_\::\/::::|::::\:::::\___\::::Y::::/:::/::::|::::\::::|::\|::::|::/. |::::|/::::|::::\  :    ::%++%::%%
+ .\______::/\____|__::/\______::/\___|_::/|___\____|__::/____|__:\______/. .|____|\____|__::/.  : : : %%%+ :+%
+. . . . .\/ . . . . \/. . . . \/. . . .\/ . . . . . . \/. . . . \/. . . . . . . . . . . . \/. %+ ::::::::+%%%%
+ . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .%%% ::::: %%%%%%
+                                                                                            %%%%%+%%%%%%%%%%%%
+`,
+      paint: String.raw`
+                                                                                            rrrrrrrrrrrrrrrrrr
+d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d rrrr rrrr  rrrrr
+ d ccccccccd d ccccc dcccccccccd dcccdcccdcccc d ccccc d ccccd ccccccc ccccccccccccccccccc d drr rr  rrrr rrrr
+d coocccccc d coocooc ccooocccocdcooocoooccoooc coocooc cooooccoccoooocooocccooooccccoocooc d   r    rrrr   rr
+ cooocoocccd coocccooccoooocoocccoooocoooocoooccoocccooccoooooococoooocooocdcoooococoocccooc d r   rrrrrrrrrrr
+dcoooocccooccoooocoooocooooocccccoooocoooocooocoooocoooocoooocooccoooocoocd cooooccoooocooooc  r    rrrrrrrrrr
+ dcccccccoocccccccccooccccccccoocccccccoocccccccccccccooccccccccoccccccccd dccccccccccccccoocd  r r r rrrr rrr
+d d d d dcc d d d d ccd d d d ccd d d dcc d d d d d d ccd d d d ccd d d d d d d d d d d d ccd rr rrrrrrrrrrrrr
+ d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d d drrr rrrrr rrrrrr
+                                                                                            rrrrrrrrrrrrrrrrrr
+`,
+      colors: { c: '#fcd7b9', o: '#e06040', d: '#c04424', r: '#af3727' },
+      color: '#ffffff',
+    },
+  },
+  {
+    name: 'Index',
+    description:
+      'A terminal style planner, with to do and bucket list. It is responsive on phone. Feel free to signup and test it out yourself!',
+    url: 'https://index.hedgwhog.com/',
+    github: 'https://github.com/hedgwhog/Index',
+    title: {
+      art: String.raw`
+                                                     mon     tue     wed
+   _    _           _                            08 ┌─────┐ ┌─────┐             to do
+  | |  (_)         | |           ███                │Work │ │Work │             1 [ ] Pay rent  01-12
+ / __)  _ _ __   __| | _____  __ ███                │ [W] │ │ [W] │ ┌╌╌╌╌╌┐     2 [ ] Dentist   05-12
+ \__ \ | | '_ \ / _' |/ _ \ \/ / ███             12 └─────┘ └─────┘ ╎ Gym ╎
+ (   / | | | | | (_| |  __/>  <  ███                                ╎ [S] ╎     bucket list
+  |_|  |_|_| |_|\__,_|\___/_/\_\ ███                                └╌╌╌╌╌┘     1 [X] Run a marathon
+                                                 19         ┌╌╌╌╌╌┐             2 [ ] Learn to sail
+hedgwhog@index:~$ add Gym tue 19:00-20:00 [S]               ╎Gym  ╎             3 [ ] See the aurora
+                                                            └╌╌╌╌╌┘
+`,
+      paint: String.raw`
+                                                     ggg     ggg     ggg
+   g    w           w                            gg lllllll lllllll             gg gg
+  g g  www         w w           www                lwwww l lwwww l             g w w www wwww  wwwww
+ g ggg  w w ww   www w wwwww  ww www                l  wwwl l  wwwl lllllll     g w w wwwwwww   wwwww
+ ggg g w w ww w w ww ww w w ww w www             gg lllllll lllllll lwww  l
+ g   g w w w w w www w  wwww  w  www                                 l  wwwl    gggggg gggg
+  ggg  wwwww wwwwwwwwwwwwwwwwwww www                                 lllllll    g ggg ggg g gggggggg
+                                                 gg         lllllll             g w w wwwww ww wwww
+ggggggggggggggggg www www www wwwwwwwwwww www               lwww  l             g w w www www wwwwww
+                                                            lllllll
+`,
+      colors: { w: '#ffffff', l: '#d6d6d6', g: '#6e6e6e' },
+      color: '#ffffff',
+    },
+  },
+  {
+    name: 'Safelab',
+    description: 'A place about my awesome self and my creativity :). Closest thing I have currently as my Portfolio. (When finished). This project is indeed this application.',
+    github: 'https://github.com/hedgwhog/Safelab',
+    title: {
+      art: String.raw`
+ ________  ________  ________ _______   ___       ________  ________  {:   (> |   ( ? >| ,;! ~)^.^-,;\_<
+|\   ____\|\   __  \|\  _____\\  ___ \ |\  \     |\   __  \|\   __  \  <   ~  : =   ! ; -;$ /+] $--[_-@+
+\ \  \___|\ \  \|\  \ \  \__/\ \   __/|\ \  \    \ \  \|\  \ \  \|\ /_      : [, - @@ : !~?~}|:?_#+@$&]|
+ \ \_____  \ \   __  \ \   __\\ \  \_|/_\ \  \    \ \   __  \ \   __  \             .~  /--;, <}^=__/*$+
+  \|____|\  \ \  \ \  \ \  \_| \ \  \_|\ \ \  \____\ \  \ \  \ \  \|\  \       <     >} @^} }:,|;#>=):@_
+    ____\_\  \ \__\ \__\ \__\   \ \_______\ \_______\ \__\ \__\ \_______\  |^   ~    ) [}  ({~);~>$*^),!
+   |\_________\|__|\|__|\|__|    \|_______|\|_______|\|__|\|__|\|_______|        {>}<. | & ^<  [/*+<.)}>
+   \|_________|      ?};       ?         *)]  @ )   *&% { ?> -  .$,\$ &*~^%&)@;+}<[#$#{\*[\@&{__$}:>-$_&
+`,
+      paint: String.raw`
+ llllllll  llllllll  llllllll lllllll   lll       llllllll  llllllll  lk   rk l   l k rk lrr rkrlkrrklkk
+ll   lllllll   ll  lll  lllllll  lll l ll  l     ll   ll  lll   ll  l  l   r  k l   r k lrk llk llkkkkkk
+l l  llllll l  lll  l l  lllll l   lllll l  l    l l  lll  l l  lll ll      r lr k rk r krklrkkrkrrlrrkk
+ k kkkkkk  k k   kk  k k   kkkk k  kkkkkk k  k    k k   kk  k k   kk  k             lr  kkllk rkkklrkrrl
+  kkkkkkkk  k k  k k  k k  kkk k k  kkkk k k  kkkkkk k  k k  k k  kkk  k       r     rk klk rllrklllkkrl
+    kkkkkkk  k kkkk kkkk kkkk   k kkkkkkkkk kkkkkkkkk kkkk kkkk kkkkkkkkk  lr   l    r rr  rrlrrllkrllkk
+   rrrrrrrrrrrrrrrrrrrrrrrrrr    rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr        lkrrr k r rk  llrlrkrkk
+   rrrrrrrrrrrr      rkl       k         rrk  r l   klr k lr r  lklkk rlkkklrklrrrkkkkklrrrllrrkkllrlkkk
+`,
+      colors: { l: '#e130a0', k: '#c11c84', r: '#c8553d' },
+      color: '#ffffff',
+    },
+  },
+  {
+    name: 'LgDeck',
+    description:
+      'A card deck designed application to study your languages with flashcards. Add your own alphabet, add cards and start studying.',
+    url: 'https://lgdeck.hedgwhog.com/',
+    github: 'https://github.com/hedgwhog/LgDeck',
+    title: {
+      art: String.raw`
+  .-------------------------------------------.
+ .-------------------------------------------.|
+.-------------------------------------------.||    .-----.
+|#                                          |||    .-----.
+|     _          ____            _          |||    .-----.             .-----.
+|    | |    __ _|  _ \  ___  ___| | __      |||    .-----.   .-----.   .-----.
+|    | |   / _' | | | |/ _ \/ __| |/ /      |||    .-----.   .-----.   .-----.
+|    | |__| (_| | |_| |  __/ (__|   <       |||    .-----.   .-----.   .-----.   .-----.
+|    |_____\__, |____/ \___|\___|_|\_\      |||    .-----.   .-----.   .-----.   .-----.   .- - -.
+|          |___/          > flashcards_     |||    |  7  |   |  4  |   |  5  |   |  2  |   :  0  :
+|                                           ||'    |     |   |     |   |     |   |     |   :     :
+|                                          #|'     '-----'   '-----'   '-----'   '-----'   '- - -'
+'-------------------------------------------'      box 1     box 2     box 3     box 4     box 5
+`,
+      paint: String.raw`
+  ggggggggggggggggggggggggggggggggggggggggggggg
+ gggggggggggggggggggggggggggggggggggggggggggggg
+lllllllllllllllllllllllllllllllllllllllllllllgg    ggggggg
+lw                                          lgg    ggggggg
+l     w          wwww            w          lgg    ggggggg             ggggggg
+l    w w    ww ww  w w  www  wwww w ww      lgg    ggggggg   ggggggg   ggggggg
+l    w w   w ww w w w ww w ww www ww w      lgg    ggggggg   ggggggg   ggggggg
+l    w wwww www w www w  www wwww   w       lgg    ggggggg   ggggggg   ggggggg   ggggggg
+l    wwwwwwwwww wwwwww wwwwwwwwwwwwwww      lgg    lllllll   lllllll   lllllll   lllllll   ll l ll
+l          wwwww          g ggggggggggg     lgg    l  w  l   l  w  l   l  w  l   l  w  l   l  w  l
+l                                           lgg    l     l   l     l   l     l   l     l   l     l
+l                                          wlg     lllllll   lllllll   lllllll   lllllll   ll l ll
+lllllllllllllllllllllllllllllllllllllllllllll      ggg g     ggg g     ggg g     ggg g     ggg g
+`,
+      colors: { w: '#ffffff', l: '#d6d6d6', g: '#8a8a8a' },
+      color: '#ffffff',
+    },
+  },
+  {
+    name: 'Cursor',
+    description:
+      'An interactive fake newspaper designed to explain a research paper I made. Users can customize different things about the newspaper and their cursor.',
+    url: 'https://cursor.hedgwhog.com/',
+    github: 'https://github.com/hedgwhog/Cursor',
+    title: {
+      art: String.raw`
+  .oooooo.                                                       .-------------.
+ d8P'  'Y8b                                                      | = Settings  |
+888          oooo  oooo  oooo d8b  .oooo.o  .ooooo.  oooo d8b    |-------------|
+888          '888  '888  '888""8P d88(  "8 d88' '88b '888""8P    |  Cursor     |
+888           888   888   888     '"Y88b.  888   888  888        |  Colors     |
+'88b    ooo   888   888   888     o.  )88b 888   888  888        |  Fonts      |
+ 'Y8bood8P'   'V88V"V8P' d888b    8""888P' 'Y8bod8P' d888b       |  Hover      |
+======  ======  ======  ======  ======  ======  ======  =====    |  Effects   <| |\
+                                                                 '-------------' |:\
+Cursors are a small  and behavior help    This project                           |::\
+but important part   users understand how explores how cursor                    |:::\
+of user experience.  to interact properly customization and                      |::.-'
+Their design, usage  with a website.      micro-interactions                     |/ \ \
+                                                                                     \_\
+`,
+      paint: String.raw`
+  wwwwwwww                                                       ggggggggggggggg
+ wwww  wwww                                                      g w wwwwwwww  g
+www          wwww  wwww  wwww www  wwwwwww  wwwwwww  wwww www    ggggggggggggggg
+www          wwww  wwww  wwwwwwww wwww  ww wwww wwww wwwwwwww    g  gggggg     g
+www           www   www   www     wwwwwww  www   www  www        g  gggggg     g
+wwww    www   www   www   www     ww  wwww www   www  www        g  ggggg      g
+ wwwwwwwwww   wwwwwwwwww wwwww    wwwwwwww wwwwwwwww wwwww       g  ggggg      g
+rrrrrr  rrrrrr  rrrrrr  rrrrrr  rrrrrr  rrrrrr  rrrrrr  rrrrr    g  rrrrrrr   rg ww
+                                                                 ggggggggggggggg wrw
+ppppppp ppp p ppppp  ppp pppppppp pppp    pppp ppppppp                           wrrw
+ppp ppppppppp pppp   ppppp pppppppppp ppp pppppppp ppp pppppp                    wrrrw
+pp pppp ppppppppppp  pp pppppppp pppppppp ppppppppppppp ppp                      wrrwww
+ppppp ppppppp ppppp  pppp p pppppppp      pppppppppppppppppp                     ww w w
+                                                                                     www
+`,
+      colors: { w: '#ffffff', p: '#d8d8d8', g: '#8a8a8a', r: '#8b0000' },
+      color: '#ffffff',
+    },
+  },
+  {
+    name: 'Ikea Rooms',
+    description:
+      "A party minigame website with the theme of Ikea. I am developing this project to understand JS and React better. It's a cool app, so check it out!",
+    url: 'https://ikea.hedgwhog.com/',
+    github: 'https://github.com/hedgwhog/Ikea-rooms',
+    title: {
+      art: String.raw`
+#### ##    ## ########    ###       ########   #######   #######  ##     ##  ######             |
+ ##::##:  ##::##:::::::  ##:##      ##:::::## ##:::::## ##:::::## ###   ###:##::::##            |
+ ##: ##: ##:: ##:       ##:: ##     ##:    ##:##:    ##:##:    ##:#### ####:##:    ::           |
+ ##: #####::  ######   ##::   ##    ########::##:    ##:##:    ##:##:###:##: ######           .-'-.
+ ##: ##::##   ##:::::  #########:   ##:::##:: ##:    ##:##:    ##:##: :::##:  ::::##         /_____\
+ ##: ##:  ##  ##:      ##:::::##:   ##:   ##  ##:    ##:##:    ##:##:    ##:##    ##:          (') :
+#### ##:   ## ######## ##:    ##:   ##:    ##  #######:: #######::##:    ##: ######::              :
+ :::: ::    :: :::::::: ::     ::    ::     ::  :::::::   :::::::  ::     ::  ::::::               o
+
+
+___________________________________________________________________________________________===========__
+  /         /         /         /         /                   \         \         \         \         \
+/            /            /            /                         \            \            \
+    /               /               /                               \               \               \
+`,
+      paint: String.raw`
+bbbb bb    bb bbbbbbbb    bbb       bbbbbbbb   bbbbbbb   bbbbbbb  bb     bb  bbbbbb             g
+ bbyybby  bbyybbyyyyyyy  bbybb      bbyyyyybb bbyyyyybb bbyyyyybb bbb   bbbybbyyyybb            g
+ bby bby bbyy bby       bbyy bb     bby    bbybby    bbybby    bbybbbb bbbbybby    yy           g
+ bby bbbbbyy  bbbbbb   bbyy   bb    bbbbbbbbyybby    bbybby    bbybbybbbybby bbbbbb           wwwww
+ bby bbyybb   bbyyyyy  bbbbbbbbby   bbyyybbyy bby    bbybby    bbybby yyybby  yyyybb         wwwwwww
+ bby bby  bb  bby      bbyyyyybby   bby   bb  bby    bbybby    bbybby    bbybb    bby          yyy g
+bbbb bby   bb bbbbbbbb bby    bby   bby    bb  bbbbbbbyy bbbbbbbyybby    bby bbbbbbyy              g
+ yyyy yy    yy yyyyyyyy yy     yy    yy     yy  yyyyyyy   yyyyyyy  yy     yy  yyyyyy               y
+
+
+gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggyyyyyyyyyyygg
+  g         g         g         g         g                   g         g         g         g         g
+g            g            g            g                         g            g            g
+    g               g               g                               g               g               g
+`,
+      colors: { b: '#1f6fc4', y: '#ffdb00', w: '#ffffff', g: '#a3a9b3' },
+      color: '#ffffff',
+    },
+  },
+  {
+    name: 'LYPMY',
+    description:
+      'LYMPY is a chat platform that is focussed on socialising through weekly foto updates from the users. Users share 2–5 photos per group each week, which are compiled into a collage and shared with their group of choice.',
+    url: 'https://lypmy.hedgwhog.com/',
+    github: 'https://github.com/hedgwhog/LYPMY',
+    title: {
+      art: String.raw`
+                     .-------------.
+         .-.        /               \         .--.
+        _|=|_      /_________________\       _|__|_
+.----------------------------------------------------.
+|.:.:.|  .-----.      ..#########..            .---. |   .------------------------------------------.
+|:.:.:|  |#####|   ..####       ####..         | o | |   | &&o                                  o&& |
+|.:.:.|  '-----'  .###             ###.        '---' |   | &o     .--.         .-.               o& |
+|:.:.:|         ..##                 ##..            |   | o   .-(    ).      (   )      .--.     o |
+|.:.:.|         .##                   ##.            |   |    (________)       '-'    .-(    )-.    |
+|:.:.:|        .###        _          ###.           |   |                            (__________)  |
+|.:.:.|        '##  | \_/ |_) |\/| \_/ ##'           |   |   ^          .-----.                 ^   |
+|:.:.:|        '### |_ |  |   |  |  | ###'           |   |  /^\      .-'       '-.          _  /^\  |
+|.:.:.|         '##                   ##'            |   | /   \   .'   ^     ^   '.     .-' './   \|
+|:.:.:|         ''##                 ##''            |   |      \_/    /^\   /^\    '---'    ^      |
+|.:.:.|           '###             ###'              |   | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ |
+|:.:.:|            ''####       ####''               |   | &&o  ~~~~    ~~~~~~~~     ~~~~     o&&&  |
+|.:.:.|               ''#########''                  |   '------------------------------------------'
+'----------------------------------------------------'
+`,
+      paint: String.raw`
+                     eeeeeeeeeeeeeee
+         eee        e               e         kkkk
+        eeeee      eeeeeeeeeeeeeeeeeee       kkkkkk
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+exxxxxe  eeeeeee      xxwwwwwwwwwxx            eeeee e   eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+exxxxxe  ewwwwwe   xxwwww       wwwwxx         e x e e   e fff                                  fff e
+exxxxxe  eeeeeee  xwww             wwwx        eeeee e   e ff     cccc         uuu               ff e
+exxxxxe         xxww                 wwxx            e   e f   ccc    cc      u   u      cccc     f e
+exxxxxe         xww                   wwx            e   e    cccccccccc       uuu    ccc    ccc    e
+exxxxxe        xwww        w          wwwx           e   e                            cccccccccccc  e
+exxxxxe        xww  w www www wwww www wwx           e   e   d          ttttttt                 d   e
+exxxxxe        xwww ww w  w   w  w  w wwwx           e   e  ddd      ttt       ttt          t  ddd  e
+exxxxxe         xww                   wwx            e   e d   d   tt   d     d   tt     ttt ddd   de
+exxxxxe         xxww                 wwxx            e   e      dtt    tdt   tdt    ttttt    d      e
+exxxxxe           xwww             wwwx              e   e llllllllllllllllllllllllllllllllllllllll e
+exxxxxe            xxwwww       wwwwxx               e   e fff  llll    llllllll     llll     dfff  e
+exxxxxe               xxwwwwwwwwwxx                  e   eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+`,
+      colors: { w: '#ffffff', x: '#a2a1a1', e: '#d0d0d0', k: '#e024c3', s: '#95d1df', c: '#f5f3e8', u: '#ffd484', t: '#278488', m: '#509090', d: '#1d5e5c', l: '#67b3bd', f: '#8cb86f', g: '#008060' },
+      color: '#ffffff',
+    },
+  },
+  {
+    name: '2Morse',
+    description:
+      'A small application where you can send messages in morse code to a forum, which is hidden by a fake notes app. Made so you can connect with others online in secret :).',
+    url: 'https://2morse.hedgwhog.com/',
+    github: 'https://github.com/hedgwhog/2Morse',
+    title: {
+      art: String.raw`
+                                       .----------------------.
+                                       | Notes          _ o x |
+  ___  __  __                          |----------------------|
+ |__ \|  \/  |                         | 14:32.07             |
+    ) | \  / | ___  _ __ ___  ___      |--------------.--------------------------.
+   / /| |\/| |/ _ \| '__/ __|/ _ \     | buy milk     | fox: .... ..             |
+  / /_| |  | | (_) | |  \__ \  __/     | call dentist | owl: .... . -.--         |
+ |____|_|  |_|\___/|_|  |___/\___|     | return librar| fox: -- . . - / ...--    |
+                                       |              | owl: --- -.-             |
+ ..---   --   ---   .-.   ...   .      |              |--------------------------|
+                                       |              | > .. -.- [-]             |
+                                       '--------------| settings cheat sheet     |
+                                                      '--------------------------'
+`,
+      paint: String.raw`
+                                       gggggggggggggggggggggggg
+                                       g ggggg          g g g g
+  www  ww  ww                          gggggggggggggggggggggggg
+ www ww  ww  w                         l llllwlll             l
+    w w w  w w www  w ww www  www      ggggggggggggggggggggggggggggggggggggggggggg
+   w ww wwww ww w ww wwww wwww w w     g lll llll     g gggg wwww ww             g
+  w www w  w w www w w  www w  www     g llll lllllll g gggg wwww w wwww         g
+ wwwwwwww  wwwwwwwwwww  wwwwwwwwww     g llllll llllllg gggg ww w w w w wwwww    g
+                                       g              g gggg www www             g
+ ggggg   gg   ggg   ggg   ggg   g      g              gggggggggggggggggggggggggggg
+                                       g              g w ww www www             g
+                                       gggggggggggggggg gggggggg ggggg ggggg     g
+                                                      gggggggggggggggggggggggggggg
+`,
+      colors: { w: '#ffffff', l: '#d6d6d6', g: '#8a8a8a' },
+      color: '#ffffff',
+    },
+  },
 ];
