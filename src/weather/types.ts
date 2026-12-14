@@ -37,6 +37,12 @@ export interface Weather {
   click?(scene: Scene): void; // optional
 }
 
+// swap page cursor for specific elements
+export interface CursorOverride {
+  contains(pointer: Pointer): boolean;
+  draw(cursor: CanvasRenderingContext2D, pointer: Pointer, glyphs: Glyphs, colors: Colors, fade: number): void;
+}
+
 export interface WeatherType {
   id: string;
   create(scene: Scene, glyphs: Glyphs): Weather;
