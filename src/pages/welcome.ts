@@ -6,6 +6,9 @@ import type { Surface } from '../weather/types';
 const depthLayers = 5;
 const rippleTime = 0.9; // seconds
 const rippleReach = 8; // columns
+const iceHits = 5; // shovel hits to break the ice
+const refreezeTime = 20; // seconds
+const crackCharacters = ['/', '\\', 'x', 'v'];
 
 // mirror the characters
 const mirrorCharacters: Record<string, string> = {
@@ -49,7 +52,7 @@ function buildLines(): string[] {
   return [...center(welcomeArt), '', ...center(toSafelab)].map((line) => line.padEnd(width));
 }
 
-// small lit sign hanging from the top, pointing at the glitch strip
+// small sign
 function hintBoard(): string {
   return `
     <div class="welcome-hint" aria-hidden="true">
@@ -83,10 +86,12 @@ export function welcome(stage: HTMLElement, weather: WeatherEngine) {
     </section>
   `;
 
+  const section = stage.querySelector<HTMLElement>('.welcome')!;
+  const water = stage.querySelector<HTMLPreElement>('.welcome-water')!;
   const reflection = stage.querySelector<HTMLPreElement>('.welcome-reflection')!;
   const hint = stage.querySelector<HTMLElement>('.hint-board')!;
 
-  // the sign opens the menu too
+  // sign opens the menu too
   const openMenu = () => document.querySelector<HTMLButtonElement>('.glitch-strip')?.click();
   hint.addEventListener('click', openMenu);
   reflection.textContent = reflectionLines.join('\n');
@@ -123,13 +128,85 @@ export function welcome(stage: HTMLElement, weather: WeatherEngine) {
     frame = ripples.length ? requestAnimationFrame(animate) : 0;
   };
 
+  // snow freezes the puddle and shovel breaks the ice
+  const waterColumns = columns + 6;
+  let ice = 0; // hits left, 0 = water
+  let brokenAt = 0;
+  let cracks = new Map<number, string>();
+  let refreezeTimer = 0;
+  const isSnowing = () => weather.current() === 'snow';
+  const frozenAmount = () => {
+    if (!isSnowing()) return 0;
+    if (ice > 0) return 1;
+    return Math.min(1, (performance.now() - brokenAt) / 1000 / refreezeTime);
+  };
+  const isFrozen = () => frozenAmount() >= 1;
+
+  const drawWater = () => {
+    const frozen = frozenAmount();
+    const half = waterColumns / 2;
+    // ice has different color
+    water.innerHTML = Array.from({ length: waterColumns }, (_, column) => {
+      if (frozen <= 0) return '~';
+      const fromEdge = Math.min(column, waterColumns - 1 - column);
+      if (fromEdge >= frozen * half) return '~';
+      const crack = cracks.get(column);
+      return crack ? `<span class="ice-crack">${escapeHtml(crack)}</span>` : '<span class="ice">=</span>';
+    }).join('');
+    section.classList.toggle('is-frozen', frozen >= 1);
+  };
+
+  const refreeze = () => {
+    drawWater();
+    if (isFrozen()) {
+      ice = iceHits;
+      clearInterval(refreezeTimer);
+      refreezeTimer = 0;
+    }
+  };
+
+  const weatherChanged = () => {
+    clearInterval(refreezeTimer);
+    refreezeTimer = 0;
+    cracks = new Map();
+    ice = isSnowing() ? iceHits : 0;
+    drawWater();
+  };
+
+  const hitIce = (event: PointerEvent) => {
+    if (!isFrozen()) return;
+    const box = water.getBoundingClientRect();
+    const reflectionBox = reflection.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right) return;
+    if (event.clientY < box.top - box.height || event.clientY > reflectionBox.top + box.height * 2) return;
+    const column = Math.round(((event.clientX - box.left) / box.width) * waterColumns);
+    ice--;
+    for (let index = 0; index < 6; index++) {
+      const crack = column + Math.round((Math.random() - 0.5) * 16);
+      if (crack >= 0 && crack < waterColumns) cracks.set(crack, crackCharacters[Math.floor(Math.random() * crackCharacters.length)]);
+    }
+    if (ice <= 0) {
+      // freeze water back
+      brokenAt = performance.now();
+      cracks = new Map();
+      refreezeTimer = window.setInterval(refreeze, 250);
+      puddle.onHit?.(event.clientX - stage.getBoundingClientRect().left, reflectionBox.top - stage.getBoundingClientRect().top);
+    }
+    drawWater();
+  };
+  stage.addEventListener('pointerdown', hitIce);
+  const removeWeatherListener = weather.onChange(weatherChanged);
+
   // visible part of the reflection
   const puddle: Surface = {
     x: 0,
     y: 0,
     width: 0,
     height: 0,
+    // snow piles on the ice and melts in water
+    liquid: () => !isFrozen(),
     onHit(x, y) {
+      if (isFrozen()) return;
       const box = reflection.getBoundingClientRect();
       const stageBox = stage.getBoundingClientRect();
       const column = ((x - (box.left - stageBox.left)) / box.width) * columns;
@@ -160,10 +237,14 @@ export function welcome(stage: HTMLElement, weather: WeatherEngine) {
   resizeObserver.observe(stage);
   const removeSurface = weather.addSurface(puddle);
   const removeSign = weather.addSurface(sign);
+  weatherChanged();
 
   return () => {
     removeSurface();
     removeSign();
+    removeWeatherListener();
+    clearInterval(refreezeTimer);
+    stage.removeEventListener('pointerdown', hitIce);
     hint.removeEventListener('click', openMenu);
     resizeObserver.disconnect();
     cancelAnimationFrame(frame);

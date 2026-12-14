@@ -71,6 +71,12 @@ Korte introductie: ik kom uit Nederland en ben opgegroeid in de buurt van Rotter
     off: 'uit',
     blocked: 'uitgezet door fotogevoeligheid',
   },
+  weathers: {
+    off: 'Uit',
+    random: 'Willekeurig',
+    rain: 'Regen',
+    snow: 'Sneeuw',
+  },
   languages: {
     en: 'English',
     nl: 'Nederlands',

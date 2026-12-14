@@ -27,6 +27,9 @@ export class WeatherEngine {
   private running = false;
   private cursorOverride: CursorOverride | null = null;
   private cursorGlyphs: Glyphs;
+  private choice = 'random';
+  private surfaceCount = 0;
+  private listeners: (() => void)[] = [];
 
   // canvas
   constructor(stage: HTMLElement, canvas: HTMLCanvasElement, cursorCanvas: HTMLCanvasElement) {
@@ -46,8 +49,12 @@ export class WeatherEngine {
         white: color('--color-white'),
         pink: color('--color-pink'),
         rust: color('--color-rust'),
+        ice: color('--color-ice'),
       },
       surfaces: [],
+      page: '',
+      frosts: [],
+      stage,
     };
 
     const family = css.getPropertyValue('--font-mono');
@@ -59,19 +66,58 @@ export class WeatherEngine {
     this.listenToPointer();
   }
 
-  // random weather picker
+  // which weather is chosen
   next() {
     if (!this.running) return;
     const current = this.layers.find((l) => !l.fadingOut);
-    const options = weatherTypes.filter((w) => weatherTypes.length === 1 || w !== current?.type);
-    const type = options[Math.floor(Math.random() * options.length)];
+    const type =
+      this.choice === 'random'
+        ? weatherTypes[Math.floor(Math.random() * weatherTypes.length)]
+        : (weatherTypes.find((w) => w.id === this.choice) ?? weatherTypes[0]);
     if (current?.type === type) return;
 
     if (current) current.fadingOut = true;
     this.layers.push({ type, weather: type.create(this.scene, this.glyphs), fade: 0, fadingOut: false });
+    this.notify();
+  }
+
+  setChoice(choice: string) {
+    if (choice === this.choice) return;
+    this.choice = choice;
+    this.next();
+  }
+
+  // the weather that is falling now
+  current(): string | null {
+    return this.layers.find((l) => !l.fadingOut)?.type.id ?? null;
+  }
+
+  onChange(listener: () => void): () => void {
+    this.listeners.push(listener);
+    return () => {
+      this.listeners = this.listeners.filter((l) => l !== listener);
+    };
+  }
+
+  private notify() {
+    this.listeners.forEach((listener) => listener());
+  }
+
+  // call before a page adds its surfaces
+  setPage(id: string) {
+    this.scene.page = id;
+    this.surfaceCount = 0;
+  }
+
+  addFrost(element: HTMLElement): () => void {
+    this.scene.frosts.push(element);
+    return () => {
+      this.scene.frosts = this.scene.frosts.filter((e) => e !== element);
+    };
   }
 
   addSurface(surface: Surface): () => void {
+    surface.key ??= `${this.scene.page}:${this.surfaceCount++}`;
     this.scene.surfaces.push(surface);
     return () => {
       this.scene.surfaces = this.scene.surfaces.filter((s) => s !== surface);
@@ -92,6 +138,7 @@ export class WeatherEngine {
     this.last = performance.now();
     this.next();
     this.frame = requestAnimationFrame(this.loop);
+    this.notify();
   }
 
   stop() {
@@ -100,6 +147,7 @@ export class WeatherEngine {
     this.layers = [];
     this.weather.clearRect(0, 0, this.scene.width, this.scene.height);
     this.cursor.clearRect(0, 0, this.scene.width, this.scene.height);
+    this.notify();
   }
 
   private loop = (now: number) => {
@@ -118,6 +166,7 @@ export class WeatherEngine {
       layer.fade = Math.max(0, Math.min(1, layer.fade + (layer.fadingOut ? -step : step)));
       layer.weather.update(dt, scene);
       layer.weather.draw(weather, scene, layer.fade);
+      layer.weather.drawAbove?.(cursor, scene, layer.fade);
       if (!override) layer.weather.drawCursor?.(cursor, scene, layer.fade);
       fade = Math.max(fade, layer.fade);
     }
@@ -154,6 +203,9 @@ export class WeatherEngine {
     });
     this.stage.addEventListener('pointerdown', (e) => {
       set(e);
+      // page cursor (buzzer) gets the click
+      const pointer = this.scene.pointer;
+      if (pointer && this.cursorOverride?.contains(pointer)) return;
       for (const layer of this.layers) if (!layer.fadingOut) layer.weather.click?.(this.scene);
     });
     this.stage.addEventListener('pointerleave', clear);

@@ -1,8 +1,10 @@
 import { setLanguage, type Language } from './i18n';
 
 // settings saved in localstorage
+export type WeatherChoice = 'off' | 'random' | string;
+
 export interface Settings {
-  weather: boolean;
+  weather: WeatherChoice;
   glitch: boolean;
   hovers: boolean;
   photosensitive: boolean;
@@ -19,7 +21,11 @@ const browserLanguage = (): Language => (navigator.language.toLowerCase().starts
 function load(): Settings | null {
   try {
     const saved = JSON.parse(localStorage.getItem(settingsKey) ?? 'null');
-    if (saved && typeof saved === 'object') return { ...defaults(), ...saved };
+    if (saved && typeof saved === 'object') {
+      // weather used to be on/off
+      if (typeof saved.weather === 'boolean') saved.weather = saved.weather ? 'random' : 'off';
+      return { ...defaults(), ...saved };
+    }
   } catch {
     // broken save, start over
   }
@@ -28,7 +34,7 @@ function load(): Settings | null {
 
 function defaults(): Settings {
   return {
-    weather: localStorage.getItem(oldWeatherKey) !== 'off',
+    weather: localStorage.getItem(oldWeatherKey) === 'off' ? 'off' : 'random',
     glitch: true,
     hovers: true,
     // safe until the user says otherwise
@@ -50,7 +56,8 @@ export const isFirstVisit = () => saved === null;
 
 export const getSettings = (): Readonly<Settings> => current;
 
-export const isOn = (effect: Effect) => !frozen && !current.photosensitive && current[effect];
+export const isOn = (effect: Effect) =>
+  !frozen && !current.photosensitive && (effect === 'weather' ? current.weather !== 'off' : current[effect]);
 
 export function onSettingsChange(listener: Listener) {
   listeners.push(listener);
