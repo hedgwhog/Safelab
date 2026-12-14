@@ -41,7 +41,7 @@ const save = (progress: Progress) => {
 const pointsFor = (clueIndex: number) => ((clueIndex + 1) * 100) as Points;
 const clueAt = (categoryIndex: number, clueIndex: number) => categories[categoryIndex]?.clues[pointsFor(clueIndex)];
 const keyFor = (categoryIndex: number, clueIndex: number) => `${categoryIndex}-${clueIndex}`;
-const totalClues = categories.reduce((total, category) => total + Object.keys(category.clues).length, 0);
+const countClues = () => categories.reduce((total, category) => total + Object.keys(category.clues).length, 0);
 
 // "{score} points" -> "300 points"
 const fill = (line: string, values: Record<string, string | number>) =>
@@ -77,6 +77,7 @@ const podiumArt = (() => {
 
 // elements coming together
 export function storyPage(stage: HTMLElement, weather: WeatherEngine) {
+  const totalClues = countClues();
   const text = t();
   const progress = load();
   const rows = 5; // 100 to 500. missing clues show ERROR

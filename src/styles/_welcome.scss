@@ -55,3 +55,53 @@ $depth-layers: 5;
   opacity: 0.45;
   mask-image: linear-gradient(to bottom, #000 10%, transparent 90%);
 }
+
+// small sign
+.welcome-hint {
+  position: absolute;
+  top: 0;
+  left: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Space Mono', $font-mono;
+  font-size: 12px;
+
+  // cables
+  &::before {
+    content: '';
+    width: 70%;
+    height: 44px;
+    border-inline: 1px solid rgba($white, 0.35);
+  }
+
+  @include mobile {
+    left: auto;
+    right: 24px;
+
+    &::before {
+      height: 24px;
+    }
+  }
+}
+
+.hint-board {
+  display: flex;
+  gap: 0.6em;
+  padding: 6px 12px 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: $white;
+  white-space: nowrap;
+  border: 1px solid rgba($pink, 0.8);
+  box-shadow: 0 0 10px rgba($pink, 0.55), inset 0 0 12px rgba($pink, 0.35);
+  pointer-events: auto;
+}
+
+.hint-arrow::before {
+  content: '<-';
+
+  @include mobile {
+    content: '^';
+  }
+}

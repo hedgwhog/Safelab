@@ -1,3 +1,4 @@
+import { isOn } from '../settings';
 import { randomSymbol } from './symbols';
 export type Point = [number, number];
 
@@ -57,6 +58,7 @@ export function glitchBand(
 
   // few symbols change every tick
   const tick = () => {
+    if (!isOn('glitch')) return;
     for (const row of rows) {
       for (let index = 0; index < row.length; index++) {
         if (Math.random() < 0.06) row[index] = randomSymbol();

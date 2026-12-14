@@ -1,17 +1,7 @@
-export interface Clue {
-  clue: string;
-  answers: [string, string, string, string];
-  story?: string;
-}
+import type { Category, Story } from '.';
 
-export type Points = 100 | 200 | 300 | 400 | 500;
-
-export interface Category {
-  name: string;
-  clues: Partial<Record<Points, Clue>>;
-}
-
-export const categories: Category[] = [
+// English story
+const categories: Category[] = [
   {
     name: 'Portfolio',
     clues: {
@@ -35,7 +25,7 @@ export const categories: Category[] = [
   { name: 'ERROR', clues: {} },
 ];
 
-export const host = {
+const host: Story['host'] = {
   image: '/presenter.png',
   introduction: [
     'Every square on this board has a question about me.',
@@ -61,3 +51,5 @@ export const host = {
     restart: 'Start over? Your score goes back to 0.',
   },
 };
+
+export default { categories, host } satisfies Story;

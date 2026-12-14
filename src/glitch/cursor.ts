@@ -1,3 +1,4 @@
+import { isOn } from '../settings';
 import { randomBetween, randomSymbol } from './symbols';
 
 const arrow = ['|\\', '| \\', '|__\\'];
@@ -28,7 +29,7 @@ export function glitchCursor(areas: HTMLElement[]) {
 
   // glitch out on click
   document.addEventListener('pointerdown', (event) => {
-    if (!inArea(event.target)) return;
+    if (!inArea(event.target) || !isOn('glitch')) return;
     cursor.classList.remove('click');
     void cursor.offsetWidth; // restart the animation
     cursor.classList.add('click');
@@ -39,6 +40,10 @@ export function glitchCursor(areas: HTMLElement[]) {
 
   // small random glitch every few seconds
   const idleGlitch = () => {
+    if (!isOn('glitch')) {
+      setTimeout(idleGlitch, 1500);
+      return;
+    }
     cursor.classList.add('flicker');
     const scrambler = setInterval(scramble, 40);
     setTimeout(() => {
