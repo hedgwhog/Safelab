@@ -37,7 +37,7 @@ export class GlitchBackdrop {
     if (this.timer) return;
     this.resize();
     this.draw();
-    // no glitch: just one still frame
+    // one still frame
     if (isOn('glitch')) this.timer = window.setInterval(() => this.draw(), frameTime);
   }
 

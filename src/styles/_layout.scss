@@ -44,7 +44,7 @@ $slide: $slide-time cubic-bezier(0.65, 0, 0.35, 1);
   pointer-events: none;
 }
 
-// the weather's cursor (umbrella) goes on top of the page, so photos can't hide it
+// weather cursor is hidden properly when needed
 .weather-cursor {
   position: absolute;
   inset: 0;
@@ -337,15 +337,17 @@ $slide: $slide-time cubic-bezier(0.65, 0, 0.35, 1);
   }
 }
 
-// the menu has 3 modes: pages, settings and languages
-.panels[data-mode='pages'] :is(.panel-setting, .panel-languages-toggle, .panel-language),
-.panels[data-mode='settings'] :is(.panel-nav, .panel-language),
-.panels[data-mode='languages'] :is(.panel-nav, .panel-setting) {
+// all the modes in the menu
+.panels[data-mode='pages'] :is(.panel-setting, .panel-languages-toggle, .panel-language, .panel-weathers-toggle, .panel-weather),
+.panels[data-mode='settings'] :is(.panel-nav, .panel-language, .panel-weather),
+.panels[data-mode='languages'] :is(.panel-nav, .panel-setting, .panel-weathers-toggle, .panel-weather),
+.panels[data-mode='weathers'] :is(.panel-nav, .panel-setting, .panel-languages-toggle, .panel-language) {
   display: none;
 }
 
 .panels:not([data-mode='pages']) .panel-settings-toggle,
-.panels[data-mode='languages'] .panel-languages-toggle {
+.panels[data-mode='languages'] .panel-languages-toggle,
+.panels[data-mode='weathers'] .panel-weathers-toggle {
   order: -1;
 }
 

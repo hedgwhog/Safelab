@@ -56,7 +56,7 @@ const shuffle = <T>(items: T[]) => {
   return result;
 };
 
-// the presenter's desk,
+// the presenter desk,
 const podiumRows = 3; // height
 const podiumArt = (() => {
   const width = 22;
@@ -371,8 +371,18 @@ export function storyPage(stage: HTMLElement, weather: WeatherEngine) {
     const stageBox = stage.getBoundingClientRect();
     const box = screen.getBoundingClientRect();
     Object.assign(surface, { x: box.left - stageBox.left, y: box.top - stageBox.top, width: box.width });
+    const presenterBox = presenterPanel.getBoundingClientRect();
+    Object.assign(presenterSurface, {
+      x: presenterBox.left - stageBox.left + presenterBox.width * 0.08,
+      y: presenterBox.top - stageBox.top,
+      width: presenterBox.width * 0.84,
+    });
   };
+  // weather lands on the presenter too
+  const presenterPanel = presenter.querySelector<HTMLElement>('.story-panel')!;
+  const presenterSurface: Surface = { x: 0, y: 0, width: 0, height: 0 };
   const removeSurface = weather.addSurface(surface);
+  const removePresenterSurface = weather.addSurface(presenterSurface);
 
   // New cursor
   let pressed = false;
@@ -445,6 +455,7 @@ export function storyPage(stage: HTMLElement, weather: WeatherEngine) {
     observer.disconnect();
     stage.removeEventListener('scroll', measureSurface);
     removeSurface();
+    removePresenterSurface();
     removeBuzzerCursor();
     stage.removeEventListener('pointerdown', press);
     window.removeEventListener('pointerup', release);

@@ -1,5 +1,5 @@
 import { asciiColumns, asciiLines, asciiText, escapeHtml } from './ascii';
-import { getLanguage, languageList, t, type Language } from './i18n';
+import { getLanguage, languageList, t, type Language, type Messages } from './i18n';
 import { pages, type Page } from './pages';
 import { links } from './config';
 import { githubIcon } from './icons';
@@ -10,13 +10,15 @@ import { glitchStrip } from './glitch/strip';
 import { GlitchBackdrop } from './glitch/backdrop';
 import { sliceCount, tornPanels } from './glitch/torn-panel';
 import { WeatherEngine } from './weather/engine';
-import { getSettings, isOn, onSettingsChange, updateSettings, type Effect } from './settings';
+import { weatherTypes } from './weather';
+import { getSettings, isOn, onSettingsChange, updateSettings, type WeatherChoice } from './settings';
 
-type SettingOption = Effect | 'photosensitive';
-const settingOptions: SettingOption[] = ['photosensitive', 'weather', 'glitch', 'hovers'];
+type SettingOption = 'photosensitive' | 'glitch' | 'hovers';
+const settingOptions: SettingOption[] = ['photosensitive', 'glitch', 'hovers'];
+const weatherChoices: WeatherChoice[] = ['off', 'random', ...weatherTypes.map((type) => type.id)];
 
 // pages -> settings -> languages
-type MenuMode = 'pages' | 'settings' | 'languages';
+type MenuMode = 'pages' | 'settings' | 'languages' | 'weathers';
 
 export function buildLayout(app: HTMLElement): HTMLElement {
   app.innerHTML = `
@@ -68,6 +70,11 @@ export function buildLayout(app: HTMLElement): HTMLElement {
   const settingsWord = (open: boolean) => `${t().settings.label} ${onOff(open)}`;
   const languagesWord = (open: boolean) => `${t().settings.languages} ${onOff(open)}`;
   const optionWord = (option: SettingOption, on: boolean) => `${t().settings[option]} ${onOff(on)}`;
+  const weatherName = (choice: WeatherChoice) => t().weathers[choice as keyof Messages['weathers']] ?? choice;
+  // shows the choice, or off when photosensitivity blocks it
+  const weatherWord = () => `${t().settings.weather} [${isOn('weather') ? weatherName(getSettings().weather) : t().settings.off}]`;
+  const choiceWord = (choice: WeatherChoice) =>
+    choice === getSettings().weather ? `[${weatherName(choice)}]` : weatherName(choice);
   const languageWord = (language: Language) =>
     language === getLanguage() ? `[${t().languages[language]}]` : t().languages[language];
 
@@ -93,16 +100,26 @@ export function buildLayout(app: HTMLElement): HTMLElement {
     );
 
     const toggleColumns = widest([settingsWord(true), settingsWord(false), languagesWord(true), languagesWord(false)]);
+    const weatherColumns = widest(weatherChoices.map((choice) => `${text.settings.weather} [${weatherName(choice)}]`));
+    const choiceColumns = widest(weatherChoices.map((choice) => `[${weatherName(choice)}]`));
     const optionColumns = widest(settingOptions.flatMap((option) => [optionWord(option, true), optionWord(option, false)]));
     const languageColumns = widest(languageList.map((language) => `[${text.languages[language]}]`));
 
-    const toggle = (index: number, mode: MenuMode, label: string, word: string) =>
+    const toggle = (index: number, mode: MenuMode, label: string, word: string, columns = toggleColumns) =>
       panel(
         index,
         `<button class="panel-hit menu-toggle" type="button" data-mode="${mode}" aria-pressed="false"><span class="visually-hidden">${escapeHtml(label)}</span>${slices(word)}</button>`,
         `panel-${mode}-toggle`,
-        `--nav-columns: ${toggleColumns}`,
+        `--nav-columns: ${columns}`,
       );
+    const weatherPanels = weatherChoices.map((choice, index) =>
+      panel(
+        index + 3,
+        `<button class="panel-hit setting-weather" type="button" data-weather="${choice}" aria-pressed="false"><span class="visually-hidden">${escapeHtml(weatherName(choice))}</span>${slices(choiceWord(choice))}</button>`,
+        'panel-weather',
+        `--nav-columns: ${choiceColumns}`,
+      ),
+    );
     const optionPanels = settingOptions.map((option, index) =>
       panel(
         index + 1,
@@ -126,9 +143,12 @@ export function buildLayout(app: HTMLElement): HTMLElement {
       ...pagePanels,
       creditsPanel,
       toggle(pages.length + 1, 'settings', text.settings.label, settingsWord(false)),
-      ...optionPanels,
-      toggle(settingOptions.length + 1, 'languages', text.settings.languages, languagesWord(false)),
+      toggle(1, 'languages', text.settings.languages, languagesWord(false)),
       ...languagePanels,
+      optionPanels[0],
+      toggle(3, 'weathers', text.settings.weather, weatherWord(), weatherColumns),
+      ...weatherPanels,
+      ...optionPanels.slice(1),
     ].join('');
 
     nav.setAttribute('aria-label', text.nav.label);
@@ -152,13 +172,19 @@ export function buildLayout(app: HTMLElement): HTMLElement {
     for (const button of panelList.querySelectorAll<HTMLButtonElement>('.menu-toggle')) {
       const toggleMode = button.dataset.mode as MenuMode;
       // settings "on" while languages are open
-      const open = toggleMode === 'settings' ? mode !== 'pages' : mode === 'languages';
+      const open = toggleMode === 'settings' ? mode !== 'pages' : mode === toggleMode;
       button.setAttribute('aria-pressed', String(open));
-      setWord(button, toggleMode === 'settings' ? settingsWord(open) : languagesWord(open));
+      if (toggleMode === 'settings') setWord(button, settingsWord(open));
+      if (toggleMode === 'languages') setWord(button, languagesWord(open));
     }
     // panels come in one by one
     const visible = [...panelList.children].filter((panel) => getComputedStyle(panel).display !== 'none');
-    visible.forEach((panel, index) => (panel as HTMLElement).style.setProperty('--index', String(index)));
+    visible
+      .sort((a, b) => Number(getComputedStyle(a).order) - Number(getComputedStyle(b).order))
+      .forEach((panel, index) => {
+        (panel as HTMLElement).style.setProperty('--index', String(index));
+        (panel as HTMLElement).dataset.color = panelColors[index % panelColors.length];
+      });
   };
 
   const showSettings = () => {
@@ -173,7 +199,21 @@ export function buildLayout(app: HTMLElement): HTMLElement {
       button.closest('.panel')!.classList.toggle('is-blocked', blocked);
       setWord(button, optionWord(option, on));
     }
+    // weather toggle
+    const weatherToggle = panelList.querySelector<HTMLButtonElement>('[data-mode="weathers"]')!;
+    weatherToggle.toggleAttribute('aria-disabled', photosensitive);
+    weatherToggle.title = photosensitive ? t().settings.blocked : '';
+    weatherToggle.closest('.panel')!.classList.toggle('is-blocked', photosensitive);
+    setWord(weatherToggle, weatherWord());
+    if (photosensitive && mode === 'weathers') setMode('settings');
+    for (const button of panelList.querySelectorAll<HTMLButtonElement>('.setting-weather')) {
+      const choice = button.dataset.weather!;
+      button.setAttribute('aria-pressed', String(choice === getSettings().weather));
+      setWord(button, choiceWord(choice));
+    }
+
     // umbrella replaces the cursor
+    weather.setChoice(getSettings().weather);
     const weatherOn = isOn('weather');
     stageBox.classList.toggle('weather-on', weatherOn);
     if (weatherOn) weather.start();
@@ -189,11 +229,13 @@ export function buildLayout(app: HTMLElement): HTMLElement {
     const button = (event.target as Element).closest<HTMLButtonElement>('button.panel-hit');
     if (!button) return;
     if (button.dataset.mode) {
+      if (button.hasAttribute('aria-disabled')) return;
       const toggleMode = button.dataset.mode as MenuMode;
       if (toggleMode === 'settings') setMode(mode === 'pages' ? 'settings' : 'pages');
-      else setMode(mode === 'languages' ? 'settings' : 'languages');
+      else setMode(mode === toggleMode ? 'settings' : toggleMode);
       return;
     }
+    if (button.dataset.weather) updateSettings({ weather: button.dataset.weather });
     if (button.dataset.option && !button.hasAttribute('aria-disabled')) {
       const option = button.dataset.option as SettingOption;
       updateSettings({ [option]: !getSettings()[option] });
@@ -272,6 +314,7 @@ export function buildLayout(app: HTMLElement): HTMLElement {
     const text = t();
     document.title = page.id === 'welcome' ? text.site.name : `${text.nav[page.id]} · ${text.site.name}`;
     leavePage?.();
+    weather.setPage(page.id);
     leavePage = page.render(stage, weather);
   }
 
@@ -285,8 +328,8 @@ export function buildLayout(app: HTMLElement): HTMLElement {
 
   onNavigate((page) => {
     setOpen(false);
+    // the weather stays the same until a refresh
     showPage(page);
-    weather.next();
   });
 
   return stage;

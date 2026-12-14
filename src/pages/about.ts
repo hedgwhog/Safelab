@@ -167,6 +167,8 @@ export function about(stage: HTMLElement, weather: WeatherEngine) {
     });
   };
   const removeSurfaces = surfaces.map((surface) => weather.addSurface(surface));
+  // snow freezes the corners of the photo
+  const removeFrost = weather.addFrost(card);
   const observer = new ResizeObserver(place);
   observer.observe(section);
   document.fonts.ready.then(place);
@@ -185,6 +187,7 @@ export function about(stage: HTMLElement, weather: WeatherEngine) {
     observer.disconnect();
     clearInterval(glitchTimer);
     removeSurfaces.forEach((remove) => remove());
+    removeFrost();
     stopBand();
     setStripJoint(null);
   };
