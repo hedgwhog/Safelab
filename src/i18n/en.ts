@@ -36,6 +36,12 @@ Quick introduction: I’m from the Netherlands and grew up nearby Rotterdam. Hob
 - Learning Languages. I know 3 languages now (Dutch, English and SL), and I am going to start the next one soon. (Ukrainian)`,
     soon: 'More coming soon',
   },
+  projects: {
+    visit: 'visit site',
+    github: 'github',
+    more: 'More projects are coming soon.',
+    moreLink: 'Check them out on GitHub',
+  },
   weather: {
     label: 'Weather',
     on: 'on',

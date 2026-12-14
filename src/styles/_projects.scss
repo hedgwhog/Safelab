@@ -1,0 +1,165 @@
+@use 'tokens' as *;
+
+.projects {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 40px 64px;
+
+  @include mobile {
+    padding: 20px 16px 48px;
+  }
+}
+
+.projects-title {
+  margin: 8px 0 72px;
+  text-align: center;
+  color: $white;
+  text-shadow: $depth-text;
+
+  .ascii {
+    font-size: min(calc(60cqw / (var(--columns) * var(--character-width))), 26px);
+  }
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projects-more {
+  margin: 112px 0 0;
+  text-align: center;
+  font-family: 'Space Mono', $font-mono;
+  font-size: 12px;
+  color: rgba($white, 0.5);
+
+  a {
+    color: inherit;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: $pink;
+    }
+  }
+}
+
+// projects
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  container-type: inline-size;
+
+  &:nth-child(even) {
+    .project-title {
+      align-self: flex-end;
+    }
+
+    .project-info {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    .project-links {
+      align-items: flex-start;
+    }
+  }
+}
+
+.project-title {
+  margin: 0;
+  line-height: 1.15;
+  white-space: pre;
+  font-weight: 700;
+  font-size: min(calc(100cqw / (var(--columns) * var(--character-width))), 16px);
+}
+
+// row of glitch symbols
+.project-line {
+  margin: 0;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1;
+  white-space: pre;
+  background: linear-gradient(to right, $pink, $white);
+  background-clip: text;
+  color: transparent;
+
+  .project:nth-child(even) & {
+    background-image: linear-gradient(to left, $pink, $white);
+  }
+}
+
+.project-info {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+
+  @include mobile {
+    flex-direction: column;
+    gap: 18px;
+
+    .project:nth-child(even) & {
+      flex-direction: column;
+      align-items: flex-end;
+    }
+  }
+}
+
+.project-description {
+  max-width: 62ch;
+  margin: 0;
+  font-family: 'Space Mono', $font-mono;
+  font-size: 14px;
+  line-height: 1.6;
+  color: $white;
+}
+
+.project-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 0;
+  flex-shrink: 0;
+
+  @include mobile {
+    flex-direction: row;
+  }
+}
+
+.project-link {
+  display: inline-block;
+  min-width: 15ch;
+  padding: 8px 16px;
+  font-family: 'Space Mono', $font-mono;
+  font-size: 13px;
+  font-weight: 700;
+  color: $white;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid $white;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+
+  &::before {
+    content: '[ ';
+    color: $pink;
+  }
+
+  &::after {
+    content: ' ]';
+    color: $pink;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: $pink;
+  }
+}

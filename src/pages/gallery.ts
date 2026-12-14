@@ -55,8 +55,7 @@ interface Tile {
   loaded: boolean;
 }
 
-// random grid of photos, different every visit
-// the ascii version shows, hover (or tap on phones) shows the real photo with its caption
+// random grid of photos for different every visit
 export function gallery(stage: HTMLElement, weather: WeatherEngine) {
   const text = t();
   const photos: (Photo | null)[] = Object.keys(files).length
@@ -104,7 +103,7 @@ export function gallery(stage: HTMLElement, weather: WeatherEngine) {
     if (width && height) tile.ascii.style.fontSize = `${coverFontSize(tile.image, width, height)}px`;
   };
 
-  // columns follow the screen width, cells stay square
+  // columns follow the screen
   const place = () => {
     const style = getComputedStyle(grid);
     const gap = parseFloat(style.columnGap) || 0;
@@ -122,7 +121,6 @@ export function gallery(stage: HTMLElement, weather: WeatherEngine) {
     measureSurfaces();
   };
 
-  // photos load (and turn into ascii) once they come near the screen
   const load = async (tile: Tile, index: number) => {
     if (tile.loaded || !tile.url) return;
     tile.loaded = true;
@@ -132,7 +130,6 @@ export function gallery(stage: HTMLElement, weather: WeatherEngine) {
         titleWide = image.naturalWidth >= image.naturalHeight;
         place();
       }
-      // enough columns for the part of the photo that shows (a tall tile shows a narrow slice of a wide photo)
       const { width, height } = tile.element.getBoundingClientRect();
       const shownWidth = Math.max(width, (height * image.naturalWidth) / image.naturalHeight);
       tile.image = imageToAscii(image, Math.max(40, Math.min(240, Math.round(shownWidth / symbolSize))));
@@ -155,7 +152,7 @@ export function gallery(stage: HTMLElement, weather: WeatherEngine) {
   );
   tiles.forEach((tile) => visibility.observe(tile.element));
 
-  // phones have no hover: a tap shows the real photo, tapping again (or another one) hides it
+  // phones have no hover
   grid.addEventListener('pointerup', (event) => {
     if (event.pointerType === 'mouse') return;
     const tapped = (event.target as HTMLElement).closest<HTMLElement>('.gallery-tile');
