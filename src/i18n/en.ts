@@ -33,7 +33,8 @@ Quick introduction: I’m from the Netherlands and grew up nearby Rotterdam. Hob
 - Cooking/Baking (even though I suck at it)
 - Doing activities with friends (Karaoke for example)
 - Going out with my family
-- Learning Languages. I know 3 languages now (Dutch, English and SL), and I am going to start the next one soon. (Ukrainian)`,
+- Developing personal projects. Like this one :)
+- Learning Languages. I know these languages now (Dutch, English and SLN (NGT)), and I am going to start the next one soon. (Ukrainian)`,
     soon: 'More coming soon',
   },
   projects: {
@@ -41,6 +42,20 @@ Quick introduction: I’m from the Netherlands and grew up nearby Rotterdam. Hob
     github: 'github',
     more: 'More projects are coming soon.',
     moreLink: 'Check them out on GitHub',
+  },
+  story: {
+    score: 'score',
+    points: 'points',
+    answer: 'answer',
+    restart: 'Start over',
+    restartHint: 'click the presenter to start over',
+    yes: 'yes',
+    no: 'no',
+    next: 'back to board',
+    introNext: 'next',
+    introRules: 'explain the rules',
+    introSkip: 'skip intro',
+    introStart: "let's go!",
   },
   weather: {
     label: 'Weather',
