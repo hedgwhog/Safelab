@@ -105,3 +105,28 @@ $depth-layers: 5;
     content: '^';
   }
 }
+
+// snow (makes the puddle frozen)
+.ice {
+  color: $ice;
+  text-shadow: 0 0 6px rgba($ice, 0.8);
+}
+
+.ice-crack {
+  font-weight: 700;
+  color: $white;
+  text-shadow:
+    0 0 4px $white,
+    0 0 10px $ice;
+}
+
+.welcome.is-frozen {
+  .welcome-water {
+    opacity: 1;
+  }
+
+  .welcome-reflection {
+    color: $ice;
+    opacity: 0.35;
+  }
+}

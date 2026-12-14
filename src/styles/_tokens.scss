@@ -7,6 +7,7 @@ $white: #ffffff;
 $pink: #c11c84;
 $rust: #c8553d;
 $grey: #6b6b6b;
+$ice: #bfe8ff;
 
 // Fonts (placeholder)
 $font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
@@ -25,6 +26,7 @@ $bp-mobile: 768px;
   --color-white: #{$white};
   --color-pink: #{$pink};
   --color-rust: #{$rust};
+  --color-ice: #{$ice};
   --font-mono: #{$font-mono};
 }
 

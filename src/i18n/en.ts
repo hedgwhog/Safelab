@@ -69,6 +69,12 @@ Quick introduction: I’m from the Netherlands and grew up nearby Rotterdam. Hob
     off: 'off',
     blocked: 'turned off by photosensitivity',
   },
+  weathers: {
+    off: 'Off',
+    random: 'Random',
+    rain: 'Rain',
+    snow: 'Snow',
+  },
   languages: {
     en: 'English',
     nl: 'Nederlands',

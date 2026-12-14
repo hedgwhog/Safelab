@@ -171,6 +171,8 @@ export function gallery(stage: HTMLElement, weather: WeatherEngine) {
     });
   };
   const removeSurfaces = surfaces.map((surface) => weather.addSurface(surface));
+  // snow freezes the corners of the photos
+  const removeFrosts = tiles.map((tile) => weather.addFrost(tile.element));
   stage.addEventListener('scroll', measureSurfaces, { passive: true });
 
   tiles.forEach(drawTile);
@@ -182,5 +184,6 @@ export function gallery(stage: HTMLElement, weather: WeatherEngine) {
     visibility.disconnect();
     stage.removeEventListener('scroll', measureSurfaces);
     removeSurfaces.forEach((remove) => remove());
+    removeFrosts.forEach((remove) => remove());
   };
 }

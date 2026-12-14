@@ -117,4 +117,76 @@ nnn nnnnnnnnnnnnn nnnnnnnnnnnnnnn n      lllll      gwddwgddgwdwgwggwdgwggwddgdd
       color: '#ffffff',
     },
   },
+  {
+    name: 'Nen',
+    description:
+      "Nen is a Nen type roller based on the power system from Hunter x Hunter, made as my TypeScript final. Press the button and it picks your Nen type, makes it glow on the hexagon and shows how well you can learn the other five types. You only get one roll, so make it count.",
+    url: 'https://nen.hedgwhog.com/',
+    github: 'https://github.com/hedgwhog/Nen',
+    title: {
+      art: String.raw`
+                                                   Enhancement
+                                                    . .---. .
+                                                _.-'-( 100 )-'-._
+ __  __                                    .---.    ' '---' '    .---.                   .-'''''-.
+/\ \/\ \                          Emission(  80 )               (  80 )Transmutation    ( ~_,-, ~ )
+\ \ '\\ \     __    ___                    '---'      \ | /      '---'                  |'<_,-'_.'|
+ \ \ , ' \  /'__'\/' _ '\                    |      -- nen --      |                    | ~    ~  |
+  \ \ \'\ \/\  __//\ \/\ \                 .---.      / | \      .---.                  |   ~     |
+   \ \_\ \_\ \____\ \_\ \_\   Manipulation(  60 )               (  60 )Conjuration      |  ~   ~  |
+    \/_/\/_/\/____/\/_/\/_/                '---'-'-._ .---. _.-'-'---'                  | ~     ~ |
+                                                    (  0  )                             |    ~    |
+    [ Roll Nen Type ]                                '---'                              |  ~   ~  |
+                                                 Specialization                          '-.___.-'
+`,
+      paint: String.raw`
+                                                   eeeeeeeeeee
+                                                    e eeeee e
+                                                llleee eee eeelll
+ aa  aa                                    yyyyy    e eeeee e    ppppp                   lllllllll
+aa aaa a                          yyyyyyyyy  yy y               p  pp pppppppppppppp    l weeee w l
+a a aaa a     aa    aaa                    yyyyy      c c c      ppppp                  lleeeeellll
+ a a a a a  aaaaaaaa a aa                    l      cc c cc       l                    l w    w  l
+  a a aaa aaa  aaaaa aaa a                 ggggg      c c c      rrrrr                  l   w     l
+   a aaa aaa aaaaaa aaa aaa   ggggggggggggg  gg g               r  rr rrrrrrrrrrrr      l  w   w  l
+    sssssssssssssssssssssss                gggggglllb bbbbb blllrrrrrr                  l w     w l
+                                                    b  b  b                             l    w    l
+    m mmmm mmm mmmm m                                bbbbb                              l  w   w  l
+                                                 bbbbbbbbbbbbbb                          lllllllll
+`,
+      colors: { w: '#5a9be0', a: '#efe6cc', s: '#7a8594', m: '#6b737c', l: '#8a96a3', c: '#fff2b0', e: '#5cc23a', y: '#e4bf41', p: '#c43fdc', g: '#bebebe', r: '#e0443f', b: '#3f86d6' },
+      color: '#ffffff',
+    },
+  },
+  {
+    name: 'The Library',
+    description:
+      'An interactive project archive designed as a central hub for exploring all of my projects. The page is set inside a custom drawn library, where each project is categorised as a bookshelf.',
+    url: 'https://hedgwhog.com/',
+    github: 'https://github.com/hedgwhog/TheLibrary',
+    title: {
+      art: String.raw`
+    .  '  .       _______ _            _      _ _                            ________________
+ '   .---.   '   |__   __| |          | |    (_) |                          |  _ __ _  ___ _ |   .  '  .
+.   /     \   .     | |  | |__   ___  | |     _| |__  _ __ __ _ _ __ _   _  | | |  | ||   | || '  .-.  '
+   |       |        | |  | '_ \ / _ \ | |    | | '_ \| '__/ _' | '__| | | | |_|_|__|_||___|_||   ( o )
+'   \     /   '     | |  | | | |  __/ | |____| | |_) | | | (_| | |  | |_| | | _ ___  _ __  _ | '  '-'  '
+ .   '---'   .      |_|  |_| |_|\___| |______|_|_.__/|_|  \__,_|_|   \__, | || |   || |  || ||   '  .  '
+    '  .  '                                                           __/ | ||_|___||_|__||_||
+                                                                     |___/  |________________|
+`,
+      paint: String.raw`
+    g  g  g       ppppppp p            p      p p                            mmmmmmmmmmmmmmmm
+ g   aaaaa   g   ppp   ppp p          p p    ppp p                          m  b bb b  bbb b m   g  g  g
+g   a     a   g     p p  p ppp   ppp  p p     pp ppp  p pp pp p p pp p   p  m b b  b bb   b bm g  gag  g
+   a       a        p p  p pp p p p p p p    p p pp pp pppp pp p pppp p p p mmbmbmmbmbbmmmbmbm   a a a
+g   a     a   g     p p  p p p p  ppp p pppppp p ppp p p p ppp p p  p ppp p m b bbb  b bb  b m g  gag  g
+ g   aaaaa   g      ppp  ppp pppppppp pppppppppppppppppp  pppppppp   pppp p mb b   bb b  bb bm   g  g  g
+    g  g  g                                                           ppp p mbmbmmmbbmbmmbbmbm
+                                                                     ppppp  mmmmmmmmmmmmmmmmmm
+`,
+      colors: { p: '#f4f0e6', m: '#b9b2a2', b: '#d0cabd', a: '#ffb400', g: '#ffe3a1' },
+      color: '#ffffff',
+    },
+  },
 ];
