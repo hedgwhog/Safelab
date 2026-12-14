@@ -1,3 +1,4 @@
+import { isOn } from '../settings';
 import { Glyphs } from '../weather/glyphs';
 import { randomSymbol } from './symbols';
 
@@ -35,10 +36,13 @@ export class GlitchBackdrop {
   start() {
     if (this.timer) return;
     this.resize();
-    this.timer = window.setInterval(() => this.draw(), frameTime);
+    this.draw();
+    // no glitch: just one still frame
+    if (isOn('glitch')) this.timer = window.setInterval(() => this.draw(), frameTime);
   }
 
   stop() {
+    if (!this.timer) return;
     clearInterval(this.timer);
     this.timer = 0;
   }

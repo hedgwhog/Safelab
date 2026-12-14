@@ -7,7 +7,7 @@ interface GlitchOptions {
   band?: [number, number];
 }
 
-// full screen glitch, random slices of color and symbols
+// full screen glitch
 export function playGlitch(app: HTMLElement, options: GlitchOptions = {}): Promise<void> {
   const overlay = document.createElement('div');
   overlay.className = 'glitch-overlay';

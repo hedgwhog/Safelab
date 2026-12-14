@@ -4,6 +4,7 @@ import { imageToAscii, loadImage } from '../ascii-image';
 import { arc, glitchBand, type BandShape } from '../glitch/band';
 import { setStripJoint } from '../glitch/joint';
 import { t } from '../i18n';
+import { isOn } from '../settings';
 import type { WeatherEngine } from '../weather/engine';
 import type { Surface } from '../weather/types';
 
@@ -112,6 +113,7 @@ export function about(stage: HTMLElement, weather: WeatherEngine) {
     }
   };
   card.addEventListener('pointerenter', () => {
+    if (!isOn('hovers')) return;
     glitchRows();
     glitchTimer = window.setInterval(glitchRows, 110);
   });

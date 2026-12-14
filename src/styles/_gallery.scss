@@ -10,7 +10,7 @@ $gap: 10px;
   }
 }
 
-// random grid: dense fills the holes the random sizes leave
+// random grid
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(var(--columns, 2), 1fr);
@@ -27,7 +27,7 @@ $gap: 10px;
   container-type: size;
 }
 
-// ascii version of the photo, covers the tile
+// ascii version of photos
 .gallery-ascii {
   position: absolute;
   top: 50%;
@@ -36,10 +36,10 @@ $gap: 10px;
   margin: 0;
   line-height: 1;
   white-space: pre;
-  color: $pink; // placeholder only, photos bring their own colours
+  color: $pink;
 }
 
-// the real photo, shows on hover (or tap)
+// real photo on hover
 .gallery-photo {
   position: absolute;
   inset: 0;
@@ -49,7 +49,7 @@ $gap: 10px;
   opacity: 0;
 }
 
-// caption from the filename, slides in with the photo
+// caption = filename
 .gallery-caption {
   position: absolute;
   left: 0;
@@ -64,7 +64,6 @@ $gap: 10px;
   border-top: 2px solid $pink;
   translate: 0 100%;
 
-  // /// pattern under the white border
   &::before {
     content: '';
     display: block;
@@ -96,7 +95,6 @@ $gap: 10px;
   @include revealed;
 }
 
-// the photo comes in as glitch slices, like the menu transition
 @keyframes photo-glitch {
   0% {
     clip-path: inset(10% 0 70% 0);
@@ -121,7 +119,7 @@ $gap: 10px;
   }
 }
 
-// title on the first tile, top left, same 3d as the about title
+// title on top the first image
 .gallery-title {
   position: absolute;
   top: 6%;
