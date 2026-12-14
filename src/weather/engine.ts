@@ -1,6 +1,6 @@
 import { Glyphs } from './glyphs';
 import { weatherTypes } from './index';
-import type { Scene, Surface, Weather, WeatherType } from './types';
+import type { CursorOverride, Scene, Surface, Weather, WeatherType } from './types';
 
 const fadeTime = 1; // seconds
 const fontSize = 16; // px
@@ -25,8 +25,10 @@ export class WeatherEngine {
   private frame = 0;
   private last = 0;
   private running = false;
+  private cursorOverride: CursorOverride | null = null;
+  private cursorGlyphs: Glyphs;
 
-  // canvas = rain behind the page, cursorCanvas = umbrella on top of it
+  // canvas
   constructor(stage: HTMLElement, canvas: HTMLCanvasElement, cursorCanvas: HTMLCanvasElement) {
     this.stage = stage;
     this.canvas = canvas;
@@ -50,6 +52,7 @@ export class WeatherEngine {
 
     const family = css.getPropertyValue('--font-mono');
     this.glyphs = new Glyphs(family, fontSize, this.raindrop);
+    this.cursorGlyphs = this.glyphs.resized(12, true);
 
     this.resize();
     new ResizeObserver(() => this.resize()).observe(stage);
@@ -72,6 +75,14 @@ export class WeatherEngine {
     this.scene.surfaces.push(surface);
     return () => {
       this.scene.surfaces = this.scene.surfaces.filter((s) => s !== surface);
+    };
+  }
+
+  // page cursor instead of the umbrella
+  setCursorOverride(override: CursorOverride | null): () => void {
+    this.cursorOverride = override;
+    return () => {
+      if (this.cursorOverride === override) this.cursorOverride = null;
     };
   }
 
@@ -99,13 +110,18 @@ export class WeatherEngine {
     weather.clearRect(0, 0, scene.width, scene.height);
     cursor.clearRect(0, 0, scene.width, scene.height);
 
+    const pointer = scene.pointer;
+    const override = pointer && this.cursorOverride?.contains(pointer) ? this.cursorOverride : null;
+    let fade = 0;
     for (const layer of this.layers) {
       const step = dt / fadeTime;
       layer.fade = Math.max(0, Math.min(1, layer.fade + (layer.fadingOut ? -step : step)));
       layer.weather.update(dt, scene);
       layer.weather.draw(weather, scene, layer.fade);
-      layer.weather.drawCursor?.(cursor, scene, layer.fade);
+      if (!override) layer.weather.drawCursor?.(cursor, scene, layer.fade);
+      fade = Math.max(fade, layer.fade);
     }
+    if (override && pointer) override.draw(cursor, pointer, this.cursorGlyphs, scene.colors, fade);
     weather.globalAlpha = 1;
     cursor.globalAlpha = 1;
     this.layers = this.layers.filter((l) => !(l.fadingOut && l.fade === 0));
