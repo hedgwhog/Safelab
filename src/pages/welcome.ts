@@ -49,6 +49,15 @@ function buildLines(): string[] {
   return [...center(welcomeArt), '', ...center(toSafelab)].map((line) => line.padEnd(width));
 }
 
+// small lit sign hanging from the top, pointing at the glitch strip
+function hintBoard(): string {
+  return `
+    <div class="welcome-hint" aria-hidden="true">
+      <span class="hint-board"><span class="hint-arrow"></span>${escapeHtml(t().welcome.hint)}</span>
+    </div>
+  `;
+}
+
 function mirror(lines: string[]): string[] {
   return [...lines].reverse().map((line) => [...line].map((c) => mirrorCharacters[c] ?? c).join(''));
 }
@@ -70,10 +79,16 @@ export function welcome(stage: HTMLElement, weather: WeatherEngine) {
       <div class="welcome-text" aria-hidden="true">${layers}</div>
       <pre class="welcome-water" aria-hidden="true">${'~'.repeat(columns + 6)}</pre>
       <pre class="welcome-reflection" aria-hidden="true"></pre>
+      ${hintBoard()}
     </section>
   `;
 
   const reflection = stage.querySelector<HTMLPreElement>('.welcome-reflection')!;
+  const hint = stage.querySelector<HTMLElement>('.hint-board')!;
+
+  // the sign opens the menu too
+  const openMenu = () => document.querySelector<HTMLButtonElement>('.glitch-strip')?.click();
+  hint.addEventListener('click', openMenu);
   reflection.textContent = reflectionLines.join('\n');
 
   // puddle ripples
@@ -127,7 +142,12 @@ export function welcome(stage: HTMLElement, weather: WeatherEngine) {
     },
   };
 
+  const sign: Surface = { x: 0, y: 0, width: 0, height: 0 };
+
   const measure = () => {
+    const signBox = hint.getBoundingClientRect();
+    const stageBounds = stage.getBoundingClientRect();
+    Object.assign(sign, { x: signBox.left - stageBounds.left, y: signBox.top - stageBounds.top, width: signBox.width });
     const box = reflection.getBoundingClientRect();
     const stageBox = stage.getBoundingClientRect();
     puddle.x = box.left - stageBox.left;
@@ -139,9 +159,12 @@ export function welcome(stage: HTMLElement, weather: WeatherEngine) {
   const resizeObserver = new ResizeObserver(measure);
   resizeObserver.observe(stage);
   const removeSurface = weather.addSurface(puddle);
+  const removeSign = weather.addSurface(sign);
 
   return () => {
     removeSurface();
+    removeSign();
+    hint.removeEventListener('click', openMenu);
     resizeObserver.disconnect();
     cancelAnimationFrame(frame);
   };

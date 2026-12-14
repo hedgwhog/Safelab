@@ -1,3 +1,4 @@
+import { isOn } from '../settings';
 import { stripJoint } from './joint';
 import { randomSymbol } from './symbols';
 
@@ -36,6 +37,7 @@ export function glitchStrip(button: HTMLElement) {
   };
 
   const tick = () => {
+    if (!isOn('glitch')) return;
     const intense = button.matches(':hover, :focus-visible');
     const changes = intense ? 0.35 : 0.06;
     for (const row of rows) {

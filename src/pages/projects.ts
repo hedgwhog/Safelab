@@ -1,6 +1,7 @@
 import { asciiText, escapeHtml } from '../ascii';
 import { randomSymbol } from '../glitch/symbols';
 import { t } from '../i18n';
+import { isOn } from '../settings';
 import { projects, type Title } from '../projects';
 import type { WeatherEngine } from '../weather/engine';
 import type { Surface } from '../weather/types';
@@ -77,6 +78,7 @@ export function projectsPage(stage: HTMLElement, weather: WeatherEngine) {
   );
   lines.forEach((line) => visibility.observe(line));
   const timer = setInterval(() => {
+    if (!isOn('glitch')) return;
     for (const line of showing) {
       line.textContent = [...(line.textContent ?? '')].map((symbol) => (Math.random() < lineChange ? randomSymbol() : symbol)).join('');
     }

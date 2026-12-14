@@ -83,8 +83,13 @@ $slide: $slide-time cubic-bezier(0.65, 0, 0.35, 1);
   font: inherit;
   border: 0;
   background: $black;
-  cursor: none;
   container-type: size;
+
+  // the glitch cursor is used here
+  &,
+  * {
+    cursor: none;
+  }
   transition:
     left $slide,
     width $slide,
@@ -318,7 +323,7 @@ $slide: $slide-time cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .sidebar-open:not(.menu-covered) .panel {
-  animation: panel-in 0.3s ease-out calc(var(--index) * 40ms + #{$slide-time}) backwards;
+  animation: panel-in 0.3s ease-out calc(var(--index) * 40ms + var(--panel-delay, #{$slide-time})) backwards;
 }
 
 @keyframes panel-in {
@@ -332,6 +337,27 @@ $slide: $slide-time cubic-bezier(0.65, 0, 0.35, 1);
   }
 }
 
+// the menu has 3 modes: pages, settings and languages
+.panels[data-mode='pages'] :is(.panel-setting, .panel-languages-toggle, .panel-language),
+.panels[data-mode='settings'] :is(.panel-nav, .panel-language),
+.panels[data-mode='languages'] :is(.panel-nav, .panel-setting) {
+  display: none;
+}
+
+.panels:not([data-mode='pages']) .panel-settings-toggle,
+.panels[data-mode='languages'] .panel-languages-toggle {
+  order: -1;
+}
+
+// greyed out by photosensitivity
+.panel.is-blocked {
+  --panel-color: #{$grey};
+
+  .panel-hit {
+    color: rgba($white, 0.55);
+  }
+}
+
 // current page has dashed border
 .panel-hit[aria-current='page'] .panel-slice::after {
   content: '';
@@ -341,8 +367,8 @@ $slide: $slide-time cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 // hover gives glitch effect
-.panel-hit:hover,
-.panel-hit:focus-visible,
+.panel-hit:not([aria-disabled]):hover,
+.panel-hit:not([aria-disabled]):focus-visible,
 .credits:focus-within {
   .panel-slice {
     animation:

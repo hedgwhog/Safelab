@@ -20,6 +20,7 @@ const en = {
     title: 'Welcome to Safelab',
     big: 'Welcome',
     small: 'to',
+    hint: 'click here',
   },
   about: {
     summary: `Hi hi, I’m Hedgehog
@@ -57,10 +58,30 @@ Quick introduction: I’m from the Netherlands and grew up nearby Rotterdam. Hob
     introSkip: 'skip intro',
     introStart: "let's go!",
   },
-  weather: {
-    label: 'Weather',
+  settings: {
+    label: 'Settings',
+    languages: 'Languages',
+    weather: 'Weather',
+    glitch: 'Glitch',
+    hovers: 'Hovers',
+    photosensitive: 'Photosensitivity',
     on: 'on',
     off: 'off',
+    blocked: 'turned off by photosensitivity',
+  },
+  languages: {
+    en: 'English',
+    nl: 'Nederlands',
+  },
+  // first visit popup (placeholder text, rewrite later)
+  firstVisit: {
+    title: 'Before you start',
+    warning:
+      'Warning: this site uses glitch effects, flashing hovers and moving weather. If you are sensitive to flashing lights or have epilepsy, keep photosensitivity turned on. You can change this later in the settings in the menu.',
+    language: 'Language',
+    photosensitive: 'Photosensitivity mode. I recommend having it [OFF] if possible!',
+    photosensitiveInfo: 'Turns off the weather, glitch effects and flashy hovers.',
+    save: 'save',
   },
 } as const;
 
