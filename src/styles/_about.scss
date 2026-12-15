@@ -99,16 +99,8 @@
   color: $white;
 }
 
-// game comes later
+// the game box
 .about-game {
   display: grid;
   place-items: center;
-}
-
-.about-soon {
-  color: $rust;
-
-  .ascii {
-    font-size: min(calc(80cqw / (var(--columns) * var(--character-width))), 18px);
-  }
 }

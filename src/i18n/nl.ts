@@ -41,7 +41,6 @@ Korte introductie: ik kom uit Nederland en ben opgegroeid in de buurt van Rotter
 - Persoonlijke projecten ontwikkelen, zoals deze :)
 - Videogames spelen met vrienden
 - Talen leren. Ik ken nu deze talen (Nederlands, Engels en NGT), en ik ga binnenkort met de volgende beginnen.`,
-    soon: 'Binnenkort meer',
   },
   projects: {
     visit: 'bekijk site',
@@ -85,6 +84,16 @@ Korte introductie: ik kom uit Nederland en ben opgegroeid in de buurt van Rotter
   languages: {
     en: 'English',
     nl: 'Nederlands',
+  },
+  // Glitcheons (namen blijven hetzelfde in elke taal)
+  game: {
+    start: 'start',
+    continue: 'doorgaan',
+    startOver: 'opnieuw beginnen',
+    startOverConfirm: 'Opnieuw beginnen? Al je Glitcheons en voortgang zijn dan weg.',
+    yes: 'ja',
+    no: 'nee',
+    tooSmall: 'Maak je venster groter om te spelen.',
   },
   // first visit popup
   firstVisit: {
