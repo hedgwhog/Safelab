@@ -4,6 +4,7 @@ import { imageToAscii, loadImage } from '../ascii-image';
 import { arc, glitchBand, type BandShape } from '../glitch/band';
 import { setStripJoint } from '../glitch/joint';
 import { t } from '../i18n';
+import { mountGame } from '../game';
 import { isOn } from '../settings';
 import type { WeatherEngine } from '../weather/engine';
 import type { Surface } from '../weather/types';
@@ -73,7 +74,6 @@ export function about(stage: HTMLElement, weather: WeatherEngine) {
         <p class="about-text">${escapeHtml(text.about.summary)}</p>
       </div>
       <div class="about-box about-game">
-        <p class="about-soon">${asciiText(text.about.soon, 'Ogre')}</p>
       </div>
     </section>
   `;
@@ -156,8 +156,11 @@ export function about(stage: HTMLElement, weather: WeatherEngine) {
     }
   };
 
+  // the game
+  const unmountGame = mountGame(boxes.game, weather);
+
   // rain falls on elements
-  const landing = [card, section.querySelector<HTMLElement>('.about-soon')!];
+  const landing = [card];
   const surfaces: Surface[] = landing.map(() => ({ x: 0, y: 0, width: 0, height: 0 }));
   const measureSurfaces = () => {
     const stageBox = stage.getBoundingClientRect();
@@ -188,6 +191,7 @@ export function about(stage: HTMLElement, weather: WeatherEngine) {
     clearInterval(glitchTimer);
     removeSurfaces.forEach((remove) => remove());
     removeFrost();
+    unmountGame();
     stopBand();
     setStripJoint(null);
   };

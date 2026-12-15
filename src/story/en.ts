@@ -16,7 +16,7 @@ const categories: Category[] = [
       },
       300: {
         clue: 'Which extracurricular course did I take in my free time?',
-        answers: ['Sign Language', 'German', 'English', 'Swedish'],
+        answers: ['Dutch Sign Language', 'German', 'English', 'Swedish'],
       },
       400: {
         clue: 'What is the full name of the study I am currently taking at GLR?',
