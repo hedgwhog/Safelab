@@ -9,7 +9,8 @@ export function firstVisit() {
   document.body.append(popup);
 
   let language = getLanguage();
-  let photosensitive = true;
+  // off by default
+  let photosensitive = false;
 
   const render = () => {
     const text = t();

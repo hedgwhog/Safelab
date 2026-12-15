@@ -16,11 +16,15 @@ const categories: Category[] = [
       },
       300: {
         clue: 'Which extracurricular course did I take in my free time?',
-        answers: ['SLN', 'German', 'English', 'Swedish'],
+        answers: ['Sign Language', 'German', 'English', 'Swedish'],
       },
       400: {
         clue: 'What is the full name of the study I am currently taking at GLR?',
         answers: ['Creative Software Developer', 'Fullstack Software Developer', 'Native Software Developer', 'Software Developer'],
+      },
+      500: {
+        clue: 'Which of the following coding languages have I never used?',
+        answers: ['Go, Swift & Python', 'SQL, PHP & Rust', 'JavaScript, CSS & TypeScript', 'SCSS (SASS), Lua & Markdown'],
       },
     },
   },
@@ -67,6 +71,10 @@ const categories: Category[] = [
       400: {
         clue: 'What sport did I use to play for over 5 years?',
         answers: ['Volleyball', 'Hockey', 'Tennis', 'Basketball'],
+      },
+      500: {
+        clue: 'Who is my favorite artist?',
+        answers: ['Panchiko', 'Mage Tears', 'Kensuke Ushio', 'Shihoko Hirata'],
       },
     },
   },
