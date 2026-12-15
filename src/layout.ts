@@ -312,7 +312,8 @@ export function buildLayout(app: HTMLElement): HTMLElement {
     currentPage = page;
     markCurrentPage();
     const text = t();
-    document.title = page.id === 'welcome' ? text.site.name : `${text.nav[page.id]} · ${text.site.name}`;
+    // Safelab [Welcome]
+    document.title = `${text.site.name} [${text.nav[page.id]}]`;
     leavePage?.();
     weather.setPage(page.id);
     leavePage = page.render(stage, weather);
