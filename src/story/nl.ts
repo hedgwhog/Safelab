@@ -21,6 +21,10 @@ const categories: Category[] = [
         clue: 'Wat is de volledige naam van de opleiding die ik nu volg op het GLR?',
         answers: ['Creative Software Developer', 'Fullstack Software Developer', 'Native Software Developer', 'Software Developer'],
       },
+      500: {
+        clue: 'Welke van deze programmeertalen heb ik nog nooit gebruikt?',
+        answers: ['Go, Swift & Python', 'SQL, PHP & Rust', 'JavaScript, CSS & TypeScript', 'SCSS (SASS), Lua & Markdown'],
+      },
     },
   },
   {
@@ -66,6 +70,10 @@ const categories: Category[] = [
       400: {
         clue: 'Welke sport heb ik meer dan 5 jaar gespeeld?',
         answers: ['Volleybal', 'Hockey', 'Tennis', 'Basketbal'],
+      },
+      500: {
+        clue: 'Wie is mijn favoriete artiest?',
+        answers: ['Panchiko', 'Mage Tears', 'Kensuke Ushio', 'Shihoko Hirata'],
       },
     },
   },

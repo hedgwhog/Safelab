@@ -288,6 +288,90 @@ l l  llllll l  lll  l l  lllll l   lllll l  l    l l  lll  l l  lll ll      r lr
       color: '#ffffff',
     },
   },
+    {
+    name: 'Zombie Slayer Shooter 5000',
+    description:
+      'An RPG game set in a world with multiple floors and a gambling inspired webpage. The project was build during a Make-a-thon in April 2026',
+    url: 'https://gamblingrpg.hedgwhog.com',
+    github: 'https://github.com/hedgwhog/Zombie-Slayer-Shooter-5000',
+    title: {
+      art: String.raw`
+ █████████                                                                                      ███████
+ ████████                                                                .-------.             █████████
+ ████████        ███ ███ █ █ ██  ███ ███     ███ █   ███ █ █ ███ ██    .'*  *  *  '.          ██████████
+  ██████           █ █ █ ███ █ █  █  █       █   █   █ █ █ █ █   █ █  /  *  *  *  * \          █████████
+  ███████         █  █ █ ███ ██   █  ██      ███ █   ███ ███ ██  ██   |=============|            █████
+██████████       █   █ █ █ █ █ █  █  █         █ █   █ █  █  █   █ █  |.---.---.---.|  o   █  ████████
+ █████████████   ███ ███ █ █ ██  ███ ███     ███ ███ █ █  █  ███ █ █  ||███|███|███||  |  ████████████
+  ██████                                                              ||  █|  █|  █||  |   ███████████
+  ██████                                                              || █ | █ | █ ||  |         █████
+████████         ███ █ █ ███ ███ ███ ███ ██      ███ ███ ███ ███      |'---'---'---'|--'         ████
+ ███████         █   █ █ █ █ █ █  █  █   █ █     █   █ █ █ █ █ █      |=============|            █████
+  ███ ██         ███ ███ █ █ █ █  █  ██  ██      ███ █ █ █ █ █ █      |   [=====]   |            █████
+  ███ ██           █ █ █ █ █ █ █  █  █   █ █       █ █ █ █ █ █ █      |  .-------.  |           ███████
+  ███ ██         ███ █ █ ███ ███  █  ███ █ █     ███ ███ ███ ███      |  |o o o o|  |           ███ ██
+  ██████                                                              '--'-------'--'           ██  ███
+ █████████                                                              |_________|          █████ █████
+`,
+      paint: String.raw`
+ ZZZZZZZrr                                                                                      zzzzkzz
+ ZZZrZZZr                                                                wwwwwwwww             zzzzkkzzz
+ ssrrssss        GGG GGG G G GG  GGG GGG     GGG G   GGG G G GGG GG    wwy  y  y  ww          wzzzzzzzzz
+  ssssss           G G G GGG G G  G  G       G   G   G G G G G   G G  w  y  y  y  y w          zzzzzzzzz
+  zrrzzrz         G  G G GGG GG   G  GG      GGG G   GGG GGG GG  GG   wwwwwwwwwwwwwww            wBBBB
+zzzrrrrrzz       G   G G G G G G  G  G         G G   G G  G  G   G G  wpppppppppppppw  R   r  BBBBBBBB
+ zzzrrzzuuzzuu   GGG GGG G G GG  GGG GGG     GGG GGG G G  G  GGG G G  wpRRRpRRRpRRRpw  p  zzBBwwwBBBBB
+  rrrrrr                                                              wp  Rp  Rp  Rpw  p   zzzBBBBBBBB
+  zzzzzz                                                              wp R p R p R pw  p         BBBBB
+uuuzzzzz         LLL L L LLL LLL LLL LLL LL      RRR RRR RRR RRR      wpppppppppppppwppp         rrZz
+ uzzzzzz         L   L L L L L L  L  L   L L     R   R R R R R R      wwwwwwwwwwwwwww            rrrrr
+  zzz zz         LLL LLL L L L L  L  LL  LL      RRR R R R R R R      w   wwwwwww   w            rrrrr
+  zzz zz           L L L L L L L  L  L   L L       R R R R R R R      w  wwwwwwwww  w           rrrrrrw
+  zzz zz         LLL L L LLL LLL  L  LLL L L     RRR RRR RRR RRR      w  wy y y yw  w           zzz zz
+  zzzuuu                                                              wwwwwwwwwwwwwww           uu  zzu
+ uuuuuuuuu                                                              wwwwwwwwwww          ruuuu uuuuu
+`,
+      colors: { z: '#3fa040', Z: '#1f6a34', b: '#2f55c0', B: '#22306e', k: '#e8a8a8', s: '#e0a060', r: '#5a5a5a', u: '#8a5a30', w: '#e0e0e0', p: '#9a9a9a', G: '#22b14c', L: '#3fa9f5', R: '#ed1c24', y: '#ffd23f' },
+      color: '#ffffff',
+    },
+  },
+  {
+    name: 'Portfolio',
+    description:
+      'My interactive portfolio set in a fantasy world of different realms. Instead of traditional images, the entire site is built around custom ASCII art, interactive pages, hidden portals, and a simple exploration-based storyline. Users navigate through realms with a compass mechanic, and explore new places. (Unfinished and outdated)',
+    url: 'https://portfolio.hedgwhog.com/',
+    github: 'https://github.com/hedgwhog/Portfolio',
+    title: {
+      art: String.raw`
+   *                       *                        *                                (      *
+              *                        *                              *               )
+                                                             *                    (  (
+@@@@@@╗  @@@@@@╗ @@@@@@╗ @@@@@@@@╗@@@@@@@╗ @@@@@@╗ @@╗     @@╗ @@@@@@╗                  )     *
+@@╔══@@╗@@╔═══@@╗@@╔══@@╗╚══@@╔══╝@@╔════╝@@╔═══@@╗@@║     @@║@@╔═══@@╗          (    (  ,,
+@@@@@@╔╝@@║   @@║@@@@@@╔╝   @@║   @@@@@╗  @@║   @@║@@║     @@║@@║   @@║           ) /\ -((
+@@╔═══╝ @@║   @@║@@╔══@@╗   @@║   @@╔══╝  @@║   @@║@@║     @@║@@║   @@║   *     (  // | (''
+@@║     ╚@@@@@@╔╝@@║  @@║   @@║   @@║     ╚@@@@@@╔╝@@@@@@@╗@@║╚@@@@@@╔╝       _ -.;_/ \\--._   *
+╚═╝      ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝      ╚═════╝ ╚══════╝╚═╝ ╚═════╝       (_;-// | \ \-'.\
+      *                          *                        *                  ( '.__ _  ___,')
+                   *                           *                      *       ''(_ )_)(_)_)'
+`,
+      paint: String.raw`
+   w                       g                        g                                g      w
+              g                        w                              g               g
+                                                             w                    g  g
+wwwwwwg  wwwwwwg wwwwwwg wwwwwwwwgwwwwwwwg wwwwwwg wwg     wwg wwwwwwg                  g     g
+wwgggwwgwwggggwwgwwgggwwggggwwggggwwggggggwwggggwwgwwg     wwgwwggggwwg          g    g  gg
+wwwwwwggwwg   wwgwwwwwwgg   wwg   wwwwwg  wwg   wwgwwg     wwgwwg   wwg           g ww wgg
+wwggggg wwg   wwgwwgggwwg   wwg   wwgggg  wwg   wwgwwg     wwgwwg   wwg   g     g  ww w gww
+wwg     gwwwwwwggwwg  wwg   wwg   wwg     gwwwwwwggwwwwwwwgwwggwwwwwwgg       w wwwww wwwwww   w
+ggg      ggggggg ggg  ggg   ggg   ggg      ggggggg ggggggggggg ggggggg       llllll l l lllll
+      g                          g                        w                  l llll l  llllll
+                   w                           g                      g       llll lllllllll
+`,
+      colors: { w: '#ffffff', l: '#d6d6d6', g: '#6e6e6e' },
+      color: '#ffffff',
+    },
+  },
   {
     name: 'LgDeck',
     description:
@@ -504,6 +588,53 @@ eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
                                                       gggggggggggggggggggggggggggg
 `,
       colors: { w: '#ffffff', l: '#d6d6d6', g: '#8a8a8a' },
+      color: '#ffffff',
+    },
+  },
+  {
+    name: 'Azurae',
+    description:
+      'The Story of Azurae is an interactive website based of my original myth I wrote.',
+    url: 'https://azurae.hedgwhog.com/',
+    github: 'https://github.com/hedgwhog/Azurae',
+    title: {
+      art: String.raw`
+          .    |    .                                                              .   '   .
+      \    '   |   '    /         _____                                        '    _.---._    '
+        \    .-'''-.   /         (  _  )                                          .' \   / '.
+   .     \ .'::::::'. /     .    | (_) | ____  _   _  _ __   _ _    __       .   /    \ /    \   .
+ ------   |:::::::::::|   ------ |  _  |(_  ,)( ) ( )( '__)/'_' ) /'__'\    -  (------(@)------)  -
+   '     / '.:::::::.' \     '   | | | | /'/_ | (_) || |  ( (_| |(  ___/     '   \    / \    /   '
+        /    '-...-'    \        (_) (_)(____)'\___/'(_)  '\__,_)'\____)          '. /   \ .' .
+      /    .   |   .    \                                                      .    '-----' : ..
+          '    |    '                                                              '   .: .': .
+            /\                                                 /\                     . : . : .
+           / |\              /\               /\              / |\              /\
+         _/  | \            / |\  _/\        / |\            /  | \            / |\  _/\
+   /\_  /     \ \  _/\    _/  | \/   \_    _/  | \          /    \ \  _/\    _/  | \/   \_     /\_
+ _/   \/         \/   \  /     \       \  /     \ \  _/\_  /        \/   \  /     \       \  _/   \
+/                      \/               \/         \/    \/               \/               \/      \
+____________________________________________________________________________________________________
+`,
+      paint: String.raw`
+          o    o    o                                                              b   b   b
+      o    o   o   o    o         11111                                        b    bbbbbbb    b
+        o    ooooooo   o         1  1  1                                          bb b   b bb
+   o     o ooyyyyyyoo o     o    1 111 1 2222  3   3  4 44   5 5    66       b   b    b b    b   d
+ oooooo   oyyyyyyyyyyyo   oooooo 1  1  122  223 3 3 34 44445555 5 666666    b  bbbbbbbbwbbbbdddd  d
+   o     o ooyyyyyyyoo o     o   1 1 1 1 2222 3 333 34 4  4 555 55  6666     b   b    b b    d   d
+        o    ooooooo    o        111 1112222223333333444  45555555666666          bb b   d dd d
+      o    o   o   o    o                                                      b    bdddddd d dd
+          o    o    o                                                              d   dd ddd d
+            pp                                                 pp                     d d d d d
+           m nm              pp               pp              m nm              pp
+         mm  n m            m nm  mpp        m nm            m  n m            m nm  mpp
+   ppm  m     n m  mpp    mm  n mm   mm    mm  n m          m    n m  mpp    mm  n mm   mm     ppm
+ mm   mm         mm   m  m     n       m  m     n m  mppm  m        mm   m  m     n       m  mm   m
+m                      mm               mm         mm    mm               mm               mm      m
+pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp
+`,
+      colors: { p: '#eeeeee', o: '#da891b', y: '#f2b04a', b: '#2cacff', w: '#ffffff', m: '#a8a8a8', n: '#6e6e6e', d: '#5e5e5e', 1: '#da891b', 2: '#eba64a', 3: '#f3d9a6', 4: '#cfe6f7', 5: '#7cc6ff', 6: '#2cacff' },
       color: '#ffffff',
     },
   },

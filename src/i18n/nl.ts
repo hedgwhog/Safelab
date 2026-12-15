@@ -25,20 +25,22 @@ const nl: Messages = {
     hint: 'klik hier',
   },
   about: {
-    summary: `Hoi hoi, ik ben Hedgwhog
-Maar noem me gerust hedge of hedgie, want het kan verwarrend zijn hoe je mijn naam uitspreekt.
+    summary: `Hi hi, ik ben Lucas, of misschien ken je me als Hedgwhog.
+Noem me ook gerust hedge of hedgie, want mijn naam kan verwarrend zijn om uit te spreken.
 
-Ik ben een Creative Junior Software Frontend & UI/UX Developer (lange titel, ik weet het….). Ik maak vooral ongewone statische applicaties met ASCII. Ik focus me vooral op UX, want het belangrijkste voor mij is om gebruikers een leuke ervaring te geven.
+Ik ben een creatieve junior software frontend & UI/UX developer (lange titel, ik weet het…). Ik maak vooral ongewone statische applicaties met ASCII en ik focus me vooral op UX, want het belangrijkste voor mij is om gebruikers een fijne ervaring te geven.
+
+Op dit moment zit ik in mijn laatste jaar van de opleiding Creative Software Development op het Grafisch Lyceum Rotterdam (GLR).
 
 Korte introductie: ik kom uit Nederland en ben opgegroeid in de buurt van Rotterdam. Hobby's? Nou, ik slaap graag, maar ook:
-- Ik ga vaak op reis/erop uit
-- Roleplayen in videogames met vrienden
-- Koken/Bakken (ook al ben ik er niet de beste in)
-- Activiteiten doen met vrienden (Karaoke bijvoorbeeld)
-- Sporten, vooral teamsporten.
-- Dagje uitgaan met mijn familie
-- Persoonlijke projecten ontwikkelen. Zoals deze :)
-- Talen leren. Ik ken nu deze talen (Nederlands, Engels en NGT), en ik ga binnenkort met de volgende beginnen. (Oekraïens)`,
+- Reizen
+- Koken/bakken (ook al kan ik het niet zo goed)
+- Uitgaan met vrienden (karaoke bijvoorbeeld)
+- Sporten, vooral teamsporten
+- Lezen (manga) en series kijken
+- Persoonlijke projecten ontwikkelen, zoals deze :)
+- Videogames spelen met vrienden
+- Talen leren. Ik ken nu deze talen (Nederlands, Engels en NGT), en ik ga binnenkort met de volgende beginnen.`,
     soon: 'Binnenkort meer',
   },
   projects: {
@@ -88,9 +90,9 @@ Korte introductie: ik kom uit Nederland en ben opgegroeid in de buurt van Rotter
   firstVisit: {
     title: 'Voordat je begint',
     warning:
-      'Let op: deze site gebruikt glitch-effecten, flitsende hovers en bewegend weer. Ben je gevoelig voor flitsend licht of heb je epilepsie, laat fotogevoeligheid dan aan staan. Je kunt dit later aanpassen bij de instellingen in het menu.',
+      'LET OP: deze site gebruikt glitch-effecten, flitsende hovers en bewegend weer. Ben je gevoelig voor flitsend licht of heb je epilepsie, zet fotogevoeligheidsmodus dan [AAN]. Je kunt dit later aanpassen bij de instellingen in het menu.',
     language: 'Taal',
-    photosensitive: 'Fotogevoeligheidsmodus. Als het kan, raad ik aan om hem [UIT] te zetten!',
+    photosensitive: 'Fotogevoeligheidsmodus',
     photosensitiveInfo: 'Zet het weer, glitch-effecten en flitsende hovers uit.',
     save: 'opslaan',
   },
