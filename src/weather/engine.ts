@@ -103,6 +103,10 @@ export class WeatherEngine {
     this.listeners.forEach((listener) => listener());
   }
 
+  stageBox(): DOMRect {
+    return this.stage.getBoundingClientRect();
+  }
+
   // call before a page adds its surfaces
   setPage(id: string) {
     this.scene.page = id;

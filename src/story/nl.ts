@@ -15,7 +15,7 @@ const categories: Category[] = [
       },
       300: {
         clue: 'Welke extra cursus heb ik in mijn vrije tijd gevolgd?',
-        answers: ['NGT', 'Duits', 'Engels', 'Zweeds'],
+        answers: ['Nederlands Gebarentaal', 'Duits', 'Engels', 'Zweeds'],
       },
       400: {
         clue: 'Wat is de volledige naam van de opleiding die ik nu volg op het GLR?',
@@ -61,7 +61,7 @@ const categories: Category[] = [
       },
       200: {
         clue: 'Wat is mijn favoriete gerecht?',
-        answers: ['Visstoofpot', 'Dumplings', 'Dumplings', 'Roerbakgerecht'],
+        answers: ['Visstoofpot', 'Franse Toast', 'Dumplings', 'Roerbakgerecht'],
       },
       300: {
         clue: 'Wat was de originele naam van de visgame die ik aan het maken ben, voordat ik die moest veranderen vanwege auteursrecht?',

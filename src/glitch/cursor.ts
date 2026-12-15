@@ -3,7 +3,7 @@ import { randomBetween, randomSymbol } from './symbols';
 
 const arrow = ['|\\', '| \\', '|__\\'];
 
-// glitched cursor
+// glitched cursor, only inside the given areas
 export function glitchCursor(areas: HTMLElement[]) {
   const cursor = document.createElement('div');
   cursor.className = 'glitch-cursor';

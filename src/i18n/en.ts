@@ -39,7 +39,6 @@ Quick introduction: I’m from the Netherlands and grew up near Rotterdam. Hobbi
 - Developing personal projects, like this one :)
 - Playing video games with friends
 - Learning languages. I know these languages now (Dutch, English and SLN (NGT)), and I am going to start the next one soon.`,
-    soon: 'More coming soon',
   },
   projects: {
     visit: 'visit site',
@@ -83,6 +82,16 @@ Quick introduction: I’m from the Netherlands and grew up near Rotterdam. Hobbi
   languages: {
     en: 'English',
     nl: 'Nederlands',
+  },
+  // Glitcheons (names stay the same in every language)
+  game: {
+    start: 'start',
+    continue: 'continue',
+    startOver: 'start over',
+    startOverConfirm: 'Start over? All your Glitcheons and progress will be gone.',
+    yes: 'yes',
+    no: 'no',
+    tooSmall: 'Make your window bigger to play.',
   },
   // first visit popup
   firstVisit: {
