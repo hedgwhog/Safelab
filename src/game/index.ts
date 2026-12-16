@@ -2,6 +2,7 @@ import { t } from '../i18n';
 import type { WeatherEngine } from '../weather/engine';
 import type { Surface } from '../weather/types';
 import { gameCursor } from './cursor';
+import { checkData } from './data/check';
 import { clearSave, loadSave, newSave, writeSave, type SaveData } from './save';
 import { screens } from './screens';
 
@@ -20,6 +21,9 @@ export interface Game {
   reset(): void;
   hasProgress(): boolean;
 }
+
+// data mistakes show up in the console while developing
+if (import.meta.env.DEV) checkData();
 
 // the game lives in a box (in about)
 export function mountGame(box: HTMLElement, weather: WeatherEngine): () => void {
