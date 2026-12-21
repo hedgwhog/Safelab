@@ -1,31 +1,59 @@
+import { escapeHtml } from '../ascii';
 import { t } from '../i18n';
 import type { WeatherEngine } from '../weather/engine';
 import type { Surface } from '../weather/types';
 import { gameCursor } from './cursor';
 import { checkData } from './data/check';
+import { starters, type GlitcheonId } from './data/glitcheons';
+import type { Fight } from './fight';
+import type { Evolution } from './journey';
+import { markCaught } from './dex';
+import { fitTiles, fitTop } from './fit';
+import type { Owned } from './party';
+import type { PassiveId } from './data/passives';
+import type { MoveKind } from './data/moves';
 import { clearSave, loadSave, newSave, writeSave, type SaveData } from './save';
 import { screens } from './screens';
 
-// title bar
-const consoleRatio = 1.6;
-// room around the console so you can drag
-const roomX = 96;
-const roomY = 160;
-// minimum width before it stops working
-const minConsoleWidth = 220;
-const menuScreens = ['title', 'confirmStartOver'];
+// min width
+const minConsoleWidth = 260;
+// screens that survive a reload
+const resumable = ['name', 'starter', 'camp'];
 
 export interface Game {
   save: SaveData;
+  picked: GlitcheonId;
+  viewing: number;
+  fight: Fight | null;
+  hovered: string | null; // for move info
+  note: string | null; // gone after the next click
+  notice: { text: string; then: () => void } | null;
+  wild: Owned | null;
+  fightSlot: number;
+  returnTo: string;
+  confirmBack: string;
+  selected: { where: 'party' | 'tent'; index: number } | null;
+  swapping: boolean; // tent: the next pick swaps
+  page: number;
+  menuBack: string;
+  dexPick: string | null;
+  chartPick: string | null;
+  pickKind: MoveKind | null;
+  partyPick: number;
+  partyBack: string;
+  memberFrom: 'fight' | 'party';
+  reroll: { slot: number; passive: PassiveId } | null;
+  evolution: { list: Evolution[]; index: number; done: boolean; then: () => void } | null;
+  shown: { player: { index: number; hp: number }; opponent: { index: number; hp: number } } | null; // for the drain
   go(screen: string): void;
   reset(): void;
   hasProgress(): boolean;
 }
 
-// data mistakes show up in the console while developing
+// data checks while developing
 if (import.meta.env.DEV) checkData();
 
-// the game lives in a box (in about)
+// game box in about
 export function mountGame(box: HTMLElement, weather: WeatherEngine): () => void {
   box.innerHTML = `
     <div class="game" data-above-weather>
@@ -47,14 +75,40 @@ export function mountGame(box: HTMLElement, weather: WeatherEngine): () => void 
   const tooSmall = root.querySelector<HTMLElement>('.game-too-small')!;
 
   let saved = loadSave();
-  // always opens the title, the save remembers your progress.
+  // always opens the title
   let current = 'title';
   const game: Game = {
     save: saved ?? newSave(),
+    picked: starters[0],
+    viewing: 0,
+    fight: null,
+    hovered: null,
+    note: null,
+    notice: null,
+    wild: null,
+    fightSlot: 0,
+    returnTo: 'camp',
+    confirmBack: 'title',
+    selected: null,
+    swapping: false,
+    page: 0,
+    menuBack: 'camp',
+    dexPick: null,
+    chartPick: null,
+    reroll: null,
+    pickKind: null,
+    partyPick: 0,
+    partyBack: 'fight',
+    memberFrom: 'party',
+    evolution: null,
+    shown: null,
     go(name) {
+      game.hovered = null;
+      if (name !== current) game.page = 0;
       current = screens[name] ? name : 'title';
-      if (!menuScreens.includes(current)) {
-        game.save.screen = current;
+      if (current !== 'title' && current !== 'confirmStartOver') {
+        if (resumable.includes(current)) game.save.screen = current;
+        markCaught(game.save, [...game.save.party, ...game.save.tent]);
         writeSave(game.save);
         saved = game.save;
       }
@@ -70,20 +124,127 @@ export function mountGame(box: HTMLElement, weather: WeatherEngine): () => void 
     hasProgress: () => saved !== null,
   };
 
-  const render = () => {
+  const renderTop = () => {
     topScreen.innerHTML = screens[current].top(game);
+    if (game.note && !game.hovered) addNote(game.note);
+    fitTop(topScreen);
+  };
+
+  const addNote = (note: string) => {
+    let textbox = topScreen.querySelector<HTMLElement>('.game-textbox');
+    if (!textbox) {
+      textbox = document.createElement('div');
+      textbox.className = 'game-textbox';
+      topScreen.querySelector('.game-stage')?.append(textbox);
+    }
+    textbox.innerHTML = `<p>${escapeHtml(note)}</p>`;
+  };
+
+  // arrows move between buttons
+  let usingKeys = false;
+  const tileKey = (tile: Element | null) => (tile instanceof HTMLElement ? `${tile.dataset.action}|${tile.dataset.value}` : null);
+
+  const render = () => {
+    const focused = tileKey(bottomScreen.contains(document.activeElement) ? document.activeElement : null);
+    renderTop();
     bottomScreen.innerHTML = screens[current].bottom(game);
+    fitTiles(bottomScreen);
+    screens[current].after?.(game, topScreen);
+    const input = gameConsole.querySelector<HTMLInputElement>('.game-input');
+    if (input) return input.focus({ preventScroll: true });
+    if (!usingKeys) return;
+    const tiles = [...bottomScreen.querySelectorAll<HTMLElement>('.game-tile')];
+    (tiles.find((tile) => tileKey(tile) === focused) ?? tiles.find((tile) => !tile.hasAttribute('aria-disabled')) ?? tiles[0])?.focus({ preventScroll: true });
   };
 
   // listener
   const click = (event: MouseEvent) => {
     const button = (event.target as Element).closest<HTMLElement>('[data-action]');
     if (!button) return;
-    screens[current].actions?.[button.dataset.action!]?.(game);
+    // disabled: say why
+    if (button.getAttribute('aria-disabled') === 'true') {
+      game.note = button.dataset.why || t().game.cantNow;
+      game.hovered = null;
+      return renderTop();
+    }
+    // flip the page
+    if (button.dataset.action === 'page') {
+      game.page = Number(button.dataset.value);
+      game.hovered = null;
+      return render();
+    }
+    game.note = null;
+    screens[current].actions?.[button.dataset.action!]?.(game, button.dataset.value ?? '');
   };
   gameConsole.addEventListener('click', click);
 
-  // weather lands on top of the box, and moves with it, when dragged
+  // forms send on enter
+  const submit = (event: SubmitEvent) => {
+    event.preventDefault();
+    const form = event.target as HTMLFormElement;
+    const input = form.querySelector<HTMLInputElement>('.game-input');
+    screens[current].actions?.[form.dataset.action!]?.(game, input?.value ?? '');
+  };
+  gameConsole.addEventListener('submit', submit);
+
+  // hover shows info on top
+  const hover = (event: Event) => {
+    const button = (event.target as Element).closest<HTMLElement>('[data-hover]');
+    const value = button?.dataset.value ?? null;
+    if (value === game.hovered) return;
+    game.hovered = value;
+    renderTop();
+  };
+  bottomScreen.addEventListener('pointerover', hover);
+  bottomScreen.addEventListener('pointerleave', hover);
+  bottomScreen.addEventListener('focusin', hover);
+
+  // escape goes back
+  const directions: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  const center = (element: Element) => {
+    const rect = element.getBoundingClientRect();
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  };
+  const moveFocus = ([dx, dy]: [number, number]) => {
+    const tiles = [...bottomScreen.querySelectorAll<HTMLElement>('.game-tile')];
+    const active = document.activeElement as HTMLElement;
+    if (!tiles.includes(active)) return (tiles.find((tile) => !tile.hasAttribute('aria-disabled')) ?? tiles[0])?.focus();
+    const from = center(active);
+    let best: HTMLElement | null = null;
+    let bestScore = Infinity;
+    for (const tile of tiles) {
+      if (tile === active) continue;
+      const to = center(tile);
+      const along = (to.x - from.x) * dx + (to.y - from.y) * dy;
+      if (along <= 1) continue;
+      const across = Math.abs((to.x - from.x) * dy) + Math.abs((to.y - from.y) * dx);
+      const score = along + across * 2;
+      if (score < bestScore) [best, bestScore] = [tile, score];
+    }
+    best?.focus();
+  };
+  const backActions = ['back', 'cancel', 'no', 'mainMenu'];
+  const keydown = (event: KeyboardEvent) => {
+    if (gameConsole.hidden) return;
+    const target = event.target as HTMLElement;
+    const inside = gameConsole.contains(target);
+    if ((!inside && target !== document.body) || target.matches('input')) return;
+    if (event.key in directions) {
+      event.preventDefault();
+      usingKeys = true;
+      moveFocus(directions[event.key]);
+    } else if (event.key === 'Escape' && inside) {
+      // escape: game first
+      event.stopPropagation();
+      const back = [...bottomScreen.querySelectorAll<HTMLElement>('.game-bar .game-tile')].find((tile) => backActions.includes(tile.dataset.action ?? ''));
+      back?.click();
+    }
+  };
+  document.addEventListener('keydown', keydown, true);
+  const mouse = () => (usingKeys = false);
+  gameConsole.addEventListener('pointermove', mouse);
+
+  // weather lands on the window
   const surface: Surface = { x: 0, y: 0, width: 0, height: 0 };
   const removeSurface = weather.addSurface(surface);
   const measureSurface = () => {
@@ -92,48 +253,13 @@ export function mountGame(box: HTMLElement, weather: WeatherEngine): () => void 
     Object.assign(surface, { x: rect.left - stageBox.left, y: rect.top - stageBox.top, width: rect.width });
   };
 
-  // drag the window
-  const offset = { x: 0, y: 0 };
-  const placeConsole = () => {
-    const room = {
-      x: Math.max(0, (root.clientWidth - gameConsole.offsetWidth) / 2),
-      y: Math.max(0, (root.clientHeight - gameConsole.offsetHeight) / 2),
-    };
-    offset.x = Math.min(room.x, Math.max(-room.x, offset.x));
-    offset.y = Math.min(room.y, Math.max(-room.y, offset.y));
-    gameConsole.style.translate = `${offset.x}px ${offset.y}px`;
-    measureSurface();
-  };
-
-  const bar = root.querySelector<HTMLElement>('.game-window-bar')!;
-  let grab: { x: number; y: number } | null = null;
-  const dragStart = (event: PointerEvent) => {
-    grab = { x: event.clientX - offset.x, y: event.clientY - offset.y };
-    bar.setPointerCapture(event.pointerId);
-    gameConsole.classList.add('is-dragging');
-  };
-  const dragMove = (event: PointerEvent) => {
-    if (!grab) return;
-    offset.x = event.clientX - grab.x;
-    offset.y = event.clientY - grab.y;
-    placeConsole();
-  };
-  const dragEnd = () => {
-    grab = null;
-    gameConsole.classList.remove('is-dragging');
-  };
-  bar.addEventListener('pointerdown', dragStart);
-  bar.addEventListener('pointermove', dragMove);
-  bar.addEventListener('pointerup', dragEnd);
-  bar.addEventListener('pointercancel', dragEnd);
-
   const checkSize = () => {
-    const { width, height } = box.getBoundingClientRect();
-    const consoleWidth = Math.min(width - roomX, (height - roomY) / consoleRatio);
-    const small = consoleWidth < minConsoleWidth;
+    const small = box.getBoundingClientRect().width < minConsoleWidth;
     gameConsole.hidden = small;
     tooSmall.hidden = !small;
-    placeConsole();
+    measureSurface();
+    fitTop(topScreen);
+    fitTiles(bottomScreen);
   };
   const observer = new ResizeObserver(checkSize);
   observer.observe(box);
@@ -152,10 +278,18 @@ export function mountGame(box: HTMLElement, weather: WeatherEngine): () => void 
   });
 
   render();
+  // fonts can load later
+  document.fonts.ready.then(() => checkSize());
 
   return () => {
     observer.disconnect();
     gameConsole.removeEventListener('click', click);
+    gameConsole.removeEventListener('submit', submit);
+    bottomScreen.removeEventListener('pointerover', hover);
+    bottomScreen.removeEventListener('pointerleave', hover);
+    bottomScreen.removeEventListener('focusin', hover);
+    document.removeEventListener('keydown', keydown, true);
+    gameConsole.removeEventListener('pointermove', mouse);
     removeSurface();
     removeCursor();
     removeWeatherCursor();
